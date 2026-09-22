@@ -61,6 +61,8 @@ StereoInertialNode::StereoInertialNode(ORB_SLAM3::System *SLAM, const string &st
     subImgLeft_ = this->create_subscription<ImageMsg>("camera/left", 100, std::bind(&StereoInertialNode::GrabImageLeft, this, _1));
     subImgRight_ = this->create_subscription<ImageMsg>("camera/right", 100, std::bind(&StereoInertialNode::GrabImageRight, this, _1));
 
+    visualization_ = std::make_shared<orbslam3_ros2::Visualization>(this);
+
     syncThread_ = new std::thread(&StereoInertialNode::SyncWithImu, this);
 }
 
@@ -168,7 +170,13 @@ void StereoInertialNode::SyncWithImu()
             if (tImLeft > Utility::StampToSec(imuBuf_.back()->header.stamp))
                 continue;
 
+            // Keep the original header stamp (not just the double-seconds form)
+            // so we can re-publish the processed left image with the exact same
+            // timestamp it was tracked with.
+            builtin_interfaces::msg::Time stampLeft;
+
             bufMutexLeft_.lock();
+            stampLeft = imgLeftBuf_.front()->header.stamp;
             imLeft = GetImage(imgLeftBuf_.front());
             imgLeftBuf_.pop();
             bufMutexLeft_.unlock();
@@ -208,6 +216,12 @@ void StereoInertialNode::SyncWithImu()
             }
 
             SLAM_->TrackStereo(imLeft, imRight, tImLeft, vImuMeas);
+
+            // Publish the rectified/equalized left image actually handed to
+            // SLAM, plus the current snapshot of the active map.
+            rclcpp::Time stamp(stampLeft);
+            visualization_->PublishCurrentFrame(imLeft, stamp, "mono8");
+            visualization_->PublishMapPoints(SLAM_, stamp);
 
             std::chrono::milliseconds tSleep(1);
             std::this_thread::sleep_for(tSleep);

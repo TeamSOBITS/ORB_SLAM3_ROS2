@@ -14,6 +14,8 @@ MonocularSlamNode::MonocularSlamNode(ORB_SLAM3::System* pSLAM)
         10,
         std::bind(&MonocularSlamNode::GrabImage, this, std::placeholders::_1));
     std::cout << "slam changed" << std::endl;
+
+    m_visualization = std::make_shared<orbslam3_ros2::Visualization>(this);
 }
 
 MonocularSlamNode::~MonocularSlamNode()
@@ -40,4 +42,9 @@ void MonocularSlamNode::GrabImage(const ImageMsg::SharedPtr msg)
 
     std::cout<<"one frame has been sent"<<std::endl;
     m_SLAM->TrackMonocular(m_cvImPtr->image, Utility::StampToSec(msg->header.stamp));
+
+    // Publish the same image that was just handed to SLAM, plus the current
+    // snapshot of the active map, for RViz2 visualization.
+    m_visualization->PublishCurrentFrame(m_cvImPtr->image, msg->header.stamp, m_cvImPtr->encoding);
+    m_visualization->PublishMapPoints(m_SLAM, msg->header.stamp);
 }

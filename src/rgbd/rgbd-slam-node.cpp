@@ -14,6 +14,7 @@ RgbdSlamNode::RgbdSlamNode(ORB_SLAM3::System* pSLAM)
     syncApproximate = std::make_shared<message_filters::Synchronizer<approximate_sync_policy> >(approximate_sync_policy(10), *rgb_sub, *depth_sub);
     syncApproximate->registerCallback(&RgbdSlamNode::GrabRGBD, this);
 
+    m_visualization = std::make_shared<orbslam3_ros2::Visualization>(this);
 }
 
 RgbdSlamNode::~RgbdSlamNode()
@@ -50,4 +51,9 @@ void RgbdSlamNode::GrabRGBD(const ImageMsg::SharedPtr msgRGB, const ImageMsg::Sh
     }
 
     m_SLAM->TrackRGBD(cv_ptrRGB->image, cv_ptrD->image, Utility::StampToSec(msgRGB->header.stamp));
+
+    // Publish the RGB frame that was just handed to SLAM, plus the current
+    // snapshot of the active map, for RViz2 visualization.
+    m_visualization->PublishCurrentFrame(cv_ptrRGB->image, msgRGB->header.stamp, cv_ptrRGB->encoding);
+    m_visualization->PublishMapPoints(m_SLAM, msgRGB->header.stamp);
 }

@@ -21,6 +21,7 @@
 #include "Tracking.h"
 
 #include "utility.hpp"
+#include "orbslam3-visualization.hpp"
 
 class RgbdSlamNode : public rclcpp::Node
 {
@@ -44,6 +45,8 @@ private:
     std::shared_ptr<message_filters::Subscriber<sensor_msgs::msg::Image> > depth_sub;
 
     std::shared_ptr<message_filters::Synchronizer<approximate_sync_policy> > syncApproximate;
+
+    std::shared_ptr<orbslam3_ros2::Visualization> m_visualization;
 };
 
 #endif

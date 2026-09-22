@@ -20,8 +20,10 @@ int main(int argc, char **argv)
 
     // malloc error using new.. try shared ptr
     // Create SLAM system. It initializes all system threads and gets ready to process frames.
-
-    bool visualization = true;
+    // Pangolin's Map Viewer is disabled here: /orbslam3/map_points and
+    // /orbslam3/current_frame (visualized in RViz2 via the provided launch file)
+    // replace it.
+    bool visualization = false;
     ORB_SLAM3::System SLAM(argv[1], argv[2], ORB_SLAM3::System::RGBD, visualization);
 
     auto node = std::make_shared<RgbdSlamNode>(&SLAM);
