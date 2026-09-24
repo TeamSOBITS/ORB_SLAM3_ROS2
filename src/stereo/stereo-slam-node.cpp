@@ -231,8 +231,9 @@ void StereoSlamNode::GrabStereo(
         Utility::StampToSec(msgLeft->header.stamp)
     );
 
-    m_visualization->PublishCurrentFrame(imLeft, msgLeft->header.stamp, cv_ptrLeft->encoding);
+    m_visualization->PublishCurrentFrame(imLeft, msgLeft->header.stamp, cv_ptrLeft->encoding, m_SLAM);
     m_visualization->PublishMapPoints(m_SLAM, msgLeft->header.stamp);
+    m_visualization->PublishOdometry(m_SLAM, Tcw, msgLeft->header.stamp);
 
     Sophus::SE3f Twc = Tcw.inverse();
 

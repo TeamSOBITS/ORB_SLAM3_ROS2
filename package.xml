@@ -18,6 +18,8 @@
   <depend>message_filters</depend>
   <depend>Pangolin</depend>
 
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>ib2_msgs</exec_depend>
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>rviz2</exec_depend>

@@ -1,0 +1,106 @@
+%YAML:1.0
+
+#--------------------------------------------------------------------------------------------
+# Int-Ball2 simulator, stereo-inertial settings
+#
+# Use with the swapped topics (same as config/stereo.yaml):
+#   left_topic:=/camera_right/image_raw   (cameraR_link is physically the left camera)
+#   right_topic:=/camera_left/image_raw
+#   imu_topic:=/imu/imu imu_msg_type:=ib2 (ib2_msgs/IMU -> sensor_msgs/Imu relay)
+# See docs/stereo_inertial_ib2.md.
+#--------------------------------------------------------------------------------------------
+
+#--------------------------------------------------------------------------------------------
+# Camera Parameters
+#--------------------------------------------------------------------------------------------
+
+Camera.type: "PinHole"
+
+Camera.fx: 476.7030836014194
+Camera.fy: 476.7030836014194
+Camera.cx: 400.5
+Camera.cy: 400.5
+
+Camera.k1: 0.0
+Camera.k2: 0.0
+Camera.p1: 0.0
+Camera.p2: 0.0
+
+Camera.width: 800
+Camera.height: 800
+
+Camera.fps: 25.0
+
+# Stereo baseline (0.05 m) × fx
+Camera.bf: 23.83515418007097
+
+# RGB image
+Camera.RGB: 1
+
+#--------------------------------------------------------------------------------------------
+# Stereo Parameters
+#--------------------------------------------------------------------------------------------
+
+ThDepth: 40.0
+
+#--------------------------------------------------------------------------------------------
+# IMU Parameters
+#--------------------------------------------------------------------------------------------
+
+# Transformation from the left camera (cameraR_link, optical frame) to the IMU (imu_link = body)
+# Optical axes in body frame: x_c = +X_b, y_c = -Z_b, z_c = +Y_b
+# Translation from /tf_static body -> cameraR_link: (-0.025, 0.14, 0.0)
+Tbc: !!opencv-matrix
+   rows: 4
+   cols: 4
+   dt: f
+   data: [1.0, 0.0, 0.0, -0.025,
+          0.0, 0.0, 1.0,  0.14,
+          0.0, -1.0, 0.0, 0.0,
+          0.0, 0.0, 0.0,  1.0]
+
+# Do not insert KFs when recently lost
+InsertKFsWhenLost: 0
+
+# IMU noise (conservative; measured at rest: acc sigma ~0.005 m/s^2, gyro sigma ~0.004 rad/s @ 93 Hz)
+IMU.NoiseGyro: 1e-3 # rad/s^0.5
+IMU.NoiseAcc: 1e-2 # m/s^1.5
+IMU.GyroWalk: 1e-6 # rad/s^1.5
+IMU.AccWalk: 1e-4 # m/s^2.5
+IMU.Frequency: 93
+
+# Skip the start-up check "IMU acceleration changes >= 0.5 m/s^2 between the
+# first two frames" (Tracking::StereoInitialization). In microgravity the
+# acceleration stays ~0, so without this the map is never created
+# ("not enough acceleration").
+IMU.fastInit: 1
+
+#--------------------------------------------------------------------------------------------
+# ORB Parameters
+#--------------------------------------------------------------------------------------------
+
+ORBextractor.nFeatures: 1500
+
+ORBextractor.scaleFactor: 1.2
+
+ORBextractor.nLevels: 8
+
+ORBextractor.iniThFAST: 15
+
+ORBextractor.minThFAST: 5
+
+#--------------------------------------------------------------------------------------------
+# Viewer Parameters
+#--------------------------------------------------------------------------------------------
+
+Viewer.KeyFrameSize: 0.05
+Viewer.KeyFrameLineWidth: 1
+Viewer.GraphLineWidth: 0.9
+Viewer.PointSize: 2
+Viewer.CameraSize: 0.08
+Viewer.CameraLineWidth: 3
+
+Viewer.ViewpointX: 0
+Viewer.ViewpointY: -0.7
+Viewer.ViewpointZ: -1.8
+Viewer.ViewpointF: 500

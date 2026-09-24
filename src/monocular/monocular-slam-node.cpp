@@ -45,6 +45,6 @@ void MonocularSlamNode::GrabImage(const ImageMsg::SharedPtr msg)
 
     // Publish the same image that was just handed to SLAM, plus the current
     // snapshot of the active map, for RViz2 visualization.
-    m_visualization->PublishCurrentFrame(m_cvImPtr->image, msg->header.stamp, m_cvImPtr->encoding);
+    m_visualization->PublishCurrentFrame(m_cvImPtr->image, msg->header.stamp, m_cvImPtr->encoding, m_SLAM);
     m_visualization->PublishMapPoints(m_SLAM, msg->header.stamp);
 }

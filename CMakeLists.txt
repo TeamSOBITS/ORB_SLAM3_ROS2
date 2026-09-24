@@ -58,6 +58,8 @@ add_library(orbslam3_visualization STATIC
 ament_target_dependencies(orbslam3_visualization
   rclcpp
   sensor_msgs
+  nav_msgs
+  geometry_msgs
   cv_bridge
   Pangolin
 )
@@ -144,6 +146,13 @@ install(TARGETS
   rgbd
   stereo
   stereo-inertial
+  DESTINATION lib/${PROJECT_NAME}
+)
+
+# ib2_msgs/IMU -> sensor_msgs/Imu relay (Int-Ball2 sim, stereo-inertial mode)
+install(PROGRAMS
+  scripts/ib2_imu_relay.py
+  scripts/odom_eval.py
   DESTINATION lib/${PROJECT_NAME}
 )
 

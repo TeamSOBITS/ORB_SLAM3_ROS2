@@ -1,9 +1,18 @@
 #ifndef __STEREO_INERTIAL_NODE_HPP__
 #define __STEREO_INERTIAL_NODE_HPP__
 
+#include <atomic>
+#include <deque>
+#include <mutex>
+#include <thread>
+
 #include "rclcpp/rclcpp.hpp"
 #include "sensor_msgs/msg/image.hpp"
 #include "sensor_msgs/msg/imu.hpp"
+
+#include "message_filters/subscriber.h"
+#include "message_filters/synchronizer.h"
+#include "message_filters/sync_policies/approximate_time.h"
 
 #include <cv_bridge/cv_bridge.h>
 
@@ -25,26 +34,29 @@ public:
     ~StereoInertialNode();
 
 private:
+    typedef message_filters::sync_policies::ApproximateTime<ImageMsg, ImageMsg> approximate_sync_policy;
+
     void GrabImu(const ImuMsg::SharedPtr msg);
-    void GrabImageLeft(const ImageMsg::SharedPtr msgLeft);
-    void GrabImageRight(const ImageMsg::SharedPtr msgRight);
+    void GrabStereo(const ImageMsg::SharedPtr msgLeft, const ImageMsg::SharedPtr msgRight);
     cv::Mat GetImage(const ImageMsg::SharedPtr msg);
     void SyncWithImu();
 
-    rclcpp::Subscription<ImuMsg>::SharedPtr   subImu_;
-    rclcpp::Subscription<ImageMsg>::SharedPtr subImgLeft_;
-    rclcpp::Subscription<ImageMsg>::SharedPtr subImgRight_;
+    rclcpp::Subscription<ImuMsg>::SharedPtr subImu_;
+    std::shared_ptr<message_filters::Subscriber<ImageMsg>> subImgLeft_;
+    std::shared_ptr<message_filters::Subscriber<ImageMsg>> subImgRight_;
+    std::shared_ptr<message_filters::Synchronizer<approximate_sync_policy>> syncApproximate_;
 
     ORB_SLAM3::System *SLAM_;
     std::thread *syncThread_;
+    std::atomic<bool> running_{true};
 
     // IMU
-    queue<ImuMsg::SharedPtr> imuBuf_;
+    std::deque<ImuMsg::SharedPtr> imuBuf_;
     std::mutex bufMutex_;
 
-    // Image
-    queue<ImageMsg::SharedPtr> imgLeftBuf_, imgRightBuf_;
-    std::mutex bufMutexLeft_, bufMutexRight_;
+    // Time-synchronized stereo pairs (left, right)
+    std::deque<std::pair<ImageMsg::SharedPtr, ImageMsg::SharedPtr>> imgPairBuf_;
+    std::mutex bufMutexImg_;
 
     bool doRectify_;
     bool doEqual_;

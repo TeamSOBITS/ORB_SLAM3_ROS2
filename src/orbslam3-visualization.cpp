@@ -1,7 +1,13 @@
 #include "orbslam3-visualization.hpp"
 
 #include <cv_bridge/cv_bridge.h>
+#include <opencv2/imgproc/imgproc.hpp>
 #include <sensor_msgs/point_cloud2_iterator.hpp>
+
+#include "KeyFrame.h"
+#include "Map.h"
+#include "MapPoint.h"
+#include "Tracking.h"
 
 namespace orbslam3_ros2
 {
@@ -19,14 +25,38 @@ Visualization::Visualization(
     // doesn't need reliability guarantees, so we use the default QoS (depth 10).
     map_points_pub_ = node->create_publisher<sensor_msgs::msg::PointCloud2>(map_points_topic, 10);
     current_frame_pub_ = node->create_publisher<sensor_msgs::msg::Image>(current_frame_topic, 10);
+    odom_pub_ = node->create_publisher<nav_msgs::msg::Odometry>("/orbslam3/odom", 10);
+    path_pub_ = node->create_publisher<nav_msgs::msg::Path>("/orbslam3/path", 10);
+    path_.header.frame_id = map_frame_id_;
 }
 
-void Visualization::PublishMapPoints(ORB_SLAM3::System *pSLAM, const rclcpp::Time &stamp)
+ORB_SLAM3::KeyFrame *Visualization::FindOriginKF(const std::vector<ORB_SLAM3::MapPoint *> &vpMapPoints)
+{
+    for (ORB_SLAM3::MapPoint *pMP : vpMapPoints)
+    {
+        if (!pMP || pMP->isBad() || !pMP->GetMap())
+            continue;
+        return pMP->GetMap()->GetOriginKF();
+    }
+    return nullptr;
+}
+
+void Visualization::PublishMapPoints(ORB_SLAM3::System *pSLAM, const rclcpp::Time &stamp, bool anchor_to_origin_kf)
 {
     if (map_points_pub_->get_subscription_count() == 0)
         return;
 
     std::vector<ORB_SLAM3::MapPoint *> vpMapPoints = pSLAM->GetAllMapPoints();
+
+    // World -> origin KF camera (identity unless anchoring). All points belong
+    // to the active map, so any valid point gives access to it.
+    Sophus::SE3f Tc0w;
+    if (anchor_to_origin_kf)
+    {
+        ORB_SLAM3::KeyFrame *pKF0 = FindOriginKF(vpMapPoints);
+        if (pKF0)
+            Tc0w = pKF0->GetPose();
+    }
 
     sensor_msgs::msg::PointCloud2 cloud;
     cloud.header.stamp = stamp;
@@ -49,7 +79,10 @@ void Visualization::PublishMapPoints(ORB_SLAM3::System *pSLAM, const rclcpp::Tim
         if (!pMP || pMP->isBad())
             continue;
 
-        Eigen::Vector3f pos = pMP->GetWorldPos();
+        Eigen::Vector3f pos = Tc0w * pMP->GetWorldPos();
+        if (!pos.allFinite())
+            continue;
+
         *iter_x = pos.x();
         *iter_y = pos.y();
         *iter_z = pos.z();
@@ -66,7 +99,70 @@ void Visualization::PublishMapPoints(ORB_SLAM3::System *pSLAM, const rclcpp::Tim
     map_points_pub_->publish(cloud);
 }
 
-void Visualization::PublishCurrentFrame(const cv::Mat &image, const rclcpp::Time &stamp, const std::string &encoding)
+void Visualization::PublishOdometry(ORB_SLAM3::System *pSLAM, const Sophus::SE3f &Tcw, const rclcpp::Time &stamp, bool anchor_to_origin_kf)
+{
+    if (pSLAM->GetTrackingState() != ORB_SLAM3::Tracking::OK)
+        return;
+
+    // The points tracked in this frame belong to the active map.
+    ORB_SLAM3::KeyFrame *pKF0 = FindOriginKF(pSLAM->GetTrackedMapPoints());
+    if (!pKF0)
+        return;
+
+    // New map (reset or new Atlas map): its origin is a different frame, so
+    // the previous path is no longer comparable.
+    if (pKF0 != path_origin_kf_)
+    {
+        path_.poses.clear();
+        path_origin_kf_ = pKF0;
+    }
+
+    Sophus::SE3f Twc = Tcw.inverse();
+    if (anchor_to_origin_kf)
+        Twc = pKF0->GetPose() * Twc;
+
+    const Eigen::Vector3f t = Twc.translation();
+    const Eigen::Quaternionf q = Twc.unit_quaternion();
+    if (!t.allFinite() || !q.coeffs().allFinite())
+        return;
+
+    nav_msgs::msg::Odometry odom;
+    odom.header.stamp = stamp;
+    odom.header.frame_id = map_frame_id_;
+    odom.child_frame_id = image_frame_id_;
+    odom.pose.pose.position.x = t.x();
+    odom.pose.pose.position.y = t.y();
+    odom.pose.pose.position.z = t.z();
+    odom.pose.pose.orientation.x = q.x();
+    odom.pose.pose.orientation.y = q.y();
+    odom.pose.pose.orientation.z = q.z();
+    odom.pose.pose.orientation.w = q.w();
+    odom_pub_->publish(odom);
+
+    geometry_msgs::msg::PoseStamped pose;
+    pose.header = odom.header;
+    pose.pose = odom.pose.pose;
+    path_.header.stamp = stamp;
+    path_.poses.push_back(pose);
+    path_pub_->publish(path_);
+}
+
+void Visualization::DrawTrackedFeatures(cv::Mat &im, ORB_SLAM3::System *pSLAM)
+{
+    // Features of the current frame matched to map points (the ones Pangolin's
+    // FrameDrawer marks in green). Green is the same in RGB and BGR order.
+    const std::vector<cv::KeyPoint> vKeys = pSLAM->GetTrackedKeyPointsUn();
+    const std::vector<ORB_SLAM3::MapPoint *> vpMPs = pSLAM->GetTrackedMapPoints();
+    const size_t n = std::min(vKeys.size(), vpMPs.size());
+    for (size_t i = 0; i < n; ++i)
+    {
+        if (vpMPs[i] && !vpMPs[i]->isBad())
+            cv::circle(im, vKeys[i].pt, 3, cv::Scalar(0, 255, 0), -1);
+    }
+}
+
+void Visualization::PublishCurrentFrame(const cv::Mat &image, const rclcpp::Time &stamp, const std::string &encoding,
+                                        ORB_SLAM3::System *pSLAM)
 {
     if (current_frame_pub_->get_subscription_count() == 0)
         return;
@@ -78,7 +174,35 @@ void Visualization::PublishCurrentFrame(const cv::Mat &image, const rclcpp::Time
     header.stamp = stamp;
     header.frame_id = image_frame_id_;
 
-    cv_bridge::CvImage cv_image(header, encoding, image);
+    if (!pSLAM || image.depth() != CV_8U)
+    {
+        cv_bridge::CvImage cv_image(header, encoding, image);
+        current_frame_pub_->publish(*cv_image.toImageMsg());
+        return;
+    }
+
+    // Draw on a 3-channel copy so the green dots are visible.
+    cv::Mat im;
+    std::string outEncoding = encoding;
+    const bool rgbOrder = encoding.rfind("rgb", 0) == 0;
+    if (image.channels() == 1)
+    {
+        cv::cvtColor(image, im, cv::COLOR_GRAY2BGR);
+        outEncoding = "bgr8";
+    }
+    else if (image.channels() == 4)
+    {
+        cv::cvtColor(image, im, rgbOrder ? cv::COLOR_RGBA2RGB : cv::COLOR_BGRA2BGR);
+        outEncoding = rgbOrder ? "rgb8" : "bgr8";
+    }
+    else
+    {
+        im = image.clone();
+    }
+
+    DrawTrackedFeatures(im, pSLAM);
+
+    cv_bridge::CvImage cv_image(header, outEncoding, im);
     current_frame_pub_->publish(*cv_image.toImageMsg());
 }
 

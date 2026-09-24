@@ -1,0 +1,115 @@
+[INFO] [launch]: All log files can be found below /home/rg-asus-01/.ros/log/2026-09-24-20-33-57-915381-rg-asus-01-151027
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [ib2_imu_relay.py-1]: process started with pid [151036]
+[INFO] [stereo-inertial-2]: process started with pid [151038]
+[INFO] [rviz2-3]: process started with pid [151040]
+[rviz2-3] QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-rg-asus-01'
+[stereo-inertial-2] 
+[stereo-inertial-2] ORB-SLAM3 Copyright (C) 2017-2020 Carlos Campos, Richard Elvira, Juan J. Gómez, José M.M. Montiel and Juan D. Tardós, University of Zaragoza.
+[stereo-inertial-2] ORB-SLAM2 Copyright (C) 2014-2016 Raúl Mur-Artal, José M.M. Montiel and Juan D. Tardós, University of Zaragoza.
+[stereo-inertial-2] This program comes with ABSOLUTELY NO WARRANTY;
+[stereo-inertial-2] This is free software, and you are welcome to redistribute it
+[stereo-inertial-2] under certain conditions. See LICENSE.txt.
+[stereo-inertial-2] 
+[stereo-inertial-2] Input sensor was set to: Stereo-Inertial
+[stereo-inertial-2] 
+[stereo-inertial-2] Loading ORB Vocabulary. This could take a while...
+[rviz2-3] [INFO] [1790249638.390645639] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-3] [INFO] [1790249638.391632052] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[rviz2-3] [INFO] [1790249638.435874929] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-3] [INFO] [1790249638.629599751] [rviz2]: Stereo is NOT SUPPORTED
+[stereo-inertial-2] Vocabulary loaded!
+[stereo-inertial-2] 
+[stereo-inertial-2] Initialization of Atlas from scratch 
+[stereo-inertial-2] Creation of new map with id: 0
+[stereo-inertial-2] Creation of new map with last KF id: 0
+[stereo-inertial-2] Seq. Name: 
+[stereo-inertial-2] 
+[stereo-inertial-2] Camera Parameters: 
+[stereo-inertial-2] - Camera: Pinhole
+[stereo-inertial-2] - Image scale: 1
+[stereo-inertial-2] - fx: 476.703
+[stereo-inertial-2] - fy: 476.703
+[stereo-inertial-2] - cx: 400.5
+[stereo-inertial-2] - cy: 400.5
+[stereo-inertial-2] - k1: 0
+[stereo-inertial-2] - k2: 0
+[stereo-inertial-2] - p1: 0
+[stereo-inertial-2] - p2: 0
+[stereo-inertial-2] - fps: 25
+[stereo-inertial-2] - color order: RGB (ignored if grayscale)
+[stereo-inertial-2] 
+[stereo-inertial-2] Depth Threshold (Close/Far Points): 2
+[stereo-inertial-2] 
+[stereo-inertial-2] ORB Extractor Parameters: 
+[stereo-inertial-2] - Number of Features: 1500
+[stereo-inertial-2] - Scale Levels: 8
+[stereo-inertial-2] - Scale Factor: 1.2
+[stereo-inertial-2] - Initial Fast Threshold: 15
+[stereo-inertial-2] - Minimum Fast Threshold: 5
+[stereo-inertial-2] 
+[stereo-inertial-2] Left camera to Imu Transform (Tbc): 
+[stereo-inertial-2] [1, 0, 0, -0.025;
+[stereo-inertial-2]  0, 0, 1, 0.14;
+[stereo-inertial-2]  0, -1, 0, 0;
+[stereo-inertial-2]  0, 0, 0, 1]
+[stereo-inertial-2] Do not insert keyframes when lost visual tracking 
+[stereo-inertial-2] Fast IMU initialization. Acceleration is not checked 
+[stereo-inertial-2] 
+[stereo-inertial-2] IMU frequency: 93 Hz
+[stereo-inertial-2] IMU gyro noise: 0.001 rad/s/sqrt(Hz)
+[stereo-inertial-2] IMU gyro walk: 1e-06 rad/s^2/sqrt(Hz)
+[stereo-inertial-2] IMU accelerometer noise: 0.01 m/s^2/sqrt(Hz)
+[stereo-inertial-2] IMU accelerometer walk: 0.0001 m/s^3/sqrt(Hz)
+[stereo-inertial-2] There are 1 cameras in the atlas
+[stereo-inertial-2] Camera 0 is pinhole
+[stereo-inertial-2] Rectify: 0
+[stereo-inertial-2] Equal: 0
+[stereo-inertial-2] [INFO] [1790249643.740833475] [orbslam3]: max_stereo_time_diff: 0.020 s
+[stereo-inertial-2] ============================
+[stereo-inertial-2] not IMU meas
+[stereo-inertial-2] not IMU meas
+[stereo-inertial-2] First KF:0; Map init KF:0
+[stereo-inertial-2] New Map created with 759 points
+[stereo-inertial-2] Not enough motion for initializing. Reseting...
+[stereo-inertial-2] TRACK: Reset map because local mapper set the bad imu flag 
+[stereo-inertial-2] LM: Active map reset recieved
+[stereo-inertial-2] LM: Active map reset, waiting...
+[stereo-inertial-2] LM: Reseting current map in Local Mapping...
+[stereo-inertial-2] LM: End reseting Local Mapping...
+[stereo-inertial-2] LM: Reset free the mutex
+[stereo-inertial-2] LM: Active map reset, Done!!!
+[stereo-inertial-2] mnFirstFrameId = 2
+[stereo-inertial-2] mnInitialFrameId = 0
+[stereo-inertial-2] 70 Frames set to lost
+[stereo-inertial-2] not IMU meas
+[stereo-inertial-2] First KF:11; Map init KF:0
+[stereo-inertial-2] New Map created with 766 points
+[stereo-inertial-2] start VIBA 1
+[stereo-inertial-2] end VIBA 1
+[stereo-inertial-2] start VIBA 2
+[stereo-inertial-2] end VIBA 2
+[stereo-inertial-2] [INFO] [1790249801.912481586] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[rviz2-3] [INFO] [1790249801.912485263] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[stereo-inertial-2] Shutdown
+[stereo-inertial-2] 
+[stereo-inertial-2] Saving keyframe trajectory to KeyFrameTrajectory.txt ...
+[ib2_imu_relay.py-1] Traceback (most recent call last):
+[ib2_imu_relay.py-1]   File "/home/rg-asus-01/colcon_ws/install/orbslam3/lib/orbslam3/ib2_imu_relay.py", line 55, in <module>
+[ib2_imu_relay.py-1]     main()
+[ib2_imu_relay.py-1]   File "/home/rg-asus-01/colcon_ws/install/orbslam3/lib/orbslam3/ib2_imu_relay.py", line 45, in main
+[ib2_imu_relay.py-1]     rclpy.spin(node)
+[ib2_imu_relay.py-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/__init__.py", line 229, in spin
+[ib2_imu_relay.py-1]     executor.spin_once()
+[ib2_imu_relay.py-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 808, in spin_once
+[ib2_imu_relay.py-1]     self._spin_once_impl(timeout_sec)
+[ib2_imu_relay.py-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 797, in _spin_once_impl
+[ib2_imu_relay.py-1]     handler, entity, node = self.wait_for_ready_callbacks(timeout_sec=timeout_sec)
+[ib2_imu_relay.py-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 780, in wait_for_ready_callbacks
+[ib2_imu_relay.py-1]     return next(self._cb_iter)
+[ib2_imu_relay.py-1]   File "/opt/ros/humble/local/lib/python3.10/dist-packages/rclpy/executors.py", line 681, in _wait_for_ready_callbacks
+[ib2_imu_relay.py-1]     raise ExternalShutdownException()
+[ib2_imu_relay.py-1] rclpy.executors.ExternalShutdownException
+[INFO] [rviz2-3]: process has finished cleanly [pid 151040]
+[ERROR] [ib2_imu_relay.py-1]: process has died [pid 151036, exit code 1, cmd '/home/rg-asus-01/colcon_ws/install/orbslam3/lib/orbslam3/ib2_imu_relay.py --ros-args -r __node:=ib2_imu_relay --params-file /tmp/launch_params_di6a2lim -r imu_in:=/imu/imu -r imu_out:=/orbslam3/imu'].
+[INFO] [stereo-inertial-2]: process has finished cleanly [pid 151038]

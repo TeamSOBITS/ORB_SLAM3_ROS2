@@ -58,8 +58,21 @@ StereoInertialNode::StereoInertialNode(ORB_SLAM3::System *SLAM, const string &st
     }
 
     subImu_ = this->create_subscription<ImuMsg>("imu", 1000, std::bind(&StereoInertialNode::GrabImu, this, _1));
-    subImgLeft_ = this->create_subscription<ImageMsg>("camera/left", 100, std::bind(&StereoInertialNode::GrabImageLeft, this, _1));
-    subImgRight_ = this->create_subscription<ImageMsg>("camera/right", 100, std::bind(&StereoInertialNode::GrabImageRight, this, _1));
+
+    // Pair left/right frames by timestamp. The Int-Ball2 sim cameras are not
+    // hardware-synchronized: left and right stamps are offset by ~13-14 ms
+    // (frame period ~33 ms), so a strict 10 ms limit never forms a pair.
+    // ApproximateTime keeps a small queue per side; max_stereo_time_diff only
+    // rejects pairs from different frame periods.
+    const double maxStereoTimeDiff = this->declare_parameter<double>("max_stereo_time_diff", 0.02);
+    RCLCPP_INFO(this->get_logger(), "max_stereo_time_diff: %.3f s", maxStereoTimeDiff);
+
+    subImgLeft_ = std::make_shared<message_filters::Subscriber<ImageMsg>>(this, "camera/left");
+    subImgRight_ = std::make_shared<message_filters::Subscriber<ImageMsg>>(this, "camera/right");
+    syncApproximate_ = std::make_shared<message_filters::Synchronizer<approximate_sync_policy>>(
+        approximate_sync_policy(10), *subImgLeft_, *subImgRight_);
+    syncApproximate_->setMaxIntervalDuration(rclcpp::Duration::from_seconds(maxStereoTimeDiff));
+    syncApproximate_->registerCallback(&StereoInertialNode::GrabStereo, this);
 
     visualization_ = std::make_shared<orbslam3_ros2::Visualization>(this);
 
@@ -68,7 +81,8 @@ StereoInertialNode::StereoInertialNode(ORB_SLAM3::System *SLAM, const string &st
 
 StereoInertialNode::~StereoInertialNode()
 {
-    // Delete sync thread
+    // Stop and join the sync thread
+    running_ = false;
     syncThread_->join();
     delete syncThread_;
 
@@ -81,150 +95,109 @@ StereoInertialNode::~StereoInertialNode()
 
 void StereoInertialNode::GrabImu(const ImuMsg::SharedPtr msg)
 {
-    bufMutex_.lock();
-    imuBuf_.push(msg);
-    bufMutex_.unlock();
+    std::lock_guard<std::mutex> lock(bufMutex_);
+    imuBuf_.push_back(msg);
 }
 
-void StereoInertialNode::GrabImageLeft(const ImageMsg::SharedPtr msgLeft)
+void StereoInertialNode::GrabStereo(const ImageMsg::SharedPtr msgLeft, const ImageMsg::SharedPtr msgRight)
 {
-    bufMutexLeft_.lock();
+    std::lock_guard<std::mutex> lock(bufMutexImg_);
 
-    if (!imgLeftBuf_.empty())
-        imgLeftBuf_.pop();
-    imgLeftBuf_.push(msgLeft);
-
-    bufMutexLeft_.unlock();
-}
-
-void StereoInertialNode::GrabImageRight(const ImageMsg::SharedPtr msgRight)
-{
-    bufMutexRight_.lock();
-
-    if (!imgRightBuf_.empty())
-        imgRightBuf_.pop();
-    imgRightBuf_.push(msgRight);
-
-    bufMutexRight_.unlock();
+    // Keep latency bounded if tracking falls behind.
+    const size_t maxPairs = 5;
+    while (imgPairBuf_.size() >= maxPairs)
+        imgPairBuf_.pop_front();
+    imgPairBuf_.emplace_back(msgLeft, msgRight);
 }
 
 cv::Mat StereoInertialNode::GetImage(const ImageMsg::SharedPtr msg)
 {
     // Copy the ros image message to cv::Mat.
-    cv_bridge::CvImageConstPtr cv_ptr;
-
     try
     {
-        cv_ptr = cv_bridge::toCvShare(msg, sensor_msgs::image_encodings::MONO8);
+        return cv_bridge::toCvShare(msg, sensor_msgs::image_encodings::MONO8)->image.clone();
     }
     catch (cv_bridge::Exception &e)
     {
         RCLCPP_ERROR(this->get_logger(), "cv_bridge exception: %s", e.what());
-    }
-
-    if (cv_ptr->image.type() == 0)
-    {
-        return cv_ptr->image.clone();
-    }
-    else
-    {
-        std::cerr << "Error image type" << std::endl;
-        return cv_ptr->image.clone();
+        return cv::Mat();
     }
 }
 
 void StereoInertialNode::SyncWithImu()
 {
-    const double maxTimeDiff = 0.01;
+    const std::chrono::milliseconds tSleep(1);
 
-    while (1)
+    while (running_ && rclcpp::ok())
     {
-        cv::Mat imLeft, imRight;
-        double tImLeft = 0, tImRight = 0;
-        if (!imgLeftBuf_.empty() && !imgRightBuf_.empty() && !imuBuf_.empty())
+        ImageMsg::SharedPtr msgLeft, msgRight;
         {
-            tImLeft = Utility::StampToSec(imgLeftBuf_.front()->header.stamp);
-            tImRight = Utility::StampToSec(imgRightBuf_.front()->header.stamp);
+            std::lock_guard<std::mutex> lockImg(bufMutexImg_);
+            std::lock_guard<std::mutex> lockImu(bufMutex_);
 
-            bufMutexRight_.lock();
-            while ((tImLeft - tImRight) > maxTimeDiff && imgRightBuf_.size() > 1)
+            // Wait until the IMU buffer covers the oldest stereo pair.
+            if (imgPairBuf_.empty() || imuBuf_.empty() ||
+                Utility::StampToSec(imgPairBuf_.front().first->header.stamp) >
+                    Utility::StampToSec(imuBuf_.back()->header.stamp))
             {
-                imgRightBuf_.pop();
-                tImRight = Utility::StampToSec(imgRightBuf_.front()->header.stamp);
+                msgLeft.reset();
             }
-            bufMutexRight_.unlock();
-
-            bufMutexLeft_.lock();
-            while ((tImRight - tImLeft) > maxTimeDiff && imgLeftBuf_.size() > 1)
+            else
             {
-                imgLeftBuf_.pop();
-                tImLeft = Utility::StampToSec(imgLeftBuf_.front()->header.stamp);
+                msgLeft = imgPairBuf_.front().first;
+                msgRight = imgPairBuf_.front().second;
+                imgPairBuf_.pop_front();
             }
-            bufMutexLeft_.unlock();
-
-            if ((tImLeft - tImRight) > maxTimeDiff || (tImRight - tImLeft) > maxTimeDiff)
-            {
-                std::cout << "big time difference" << std::endl;
-                continue;
-            }
-            if (tImLeft > Utility::StampToSec(imuBuf_.back()->header.stamp))
-                continue;
-
-            // Keep the original header stamp (not just the double-seconds form)
-            // so we can re-publish the processed left image with the exact same
-            // timestamp it was tracked with.
-            builtin_interfaces::msg::Time stampLeft;
-
-            bufMutexLeft_.lock();
-            stampLeft = imgLeftBuf_.front()->header.stamp;
-            imLeft = GetImage(imgLeftBuf_.front());
-            imgLeftBuf_.pop();
-            bufMutexLeft_.unlock();
-
-            bufMutexRight_.lock();
-            imRight = GetImage(imgRightBuf_.front());
-            imgRightBuf_.pop();
-            bufMutexRight_.unlock();
-
-            vector<ORB_SLAM3::IMU::Point> vImuMeas;
-            bufMutex_.lock();
-            if (!imuBuf_.empty())
-            {
-                // Load imu measurements from buffer
-                vImuMeas.clear();
-                while (!imuBuf_.empty() && Utility::StampToSec(imuBuf_.front()->header.stamp) <= tImLeft)
-                {
-                    double t = Utility::StampToSec(imuBuf_.front()->header.stamp);
-                    cv::Point3f acc(imuBuf_.front()->linear_acceleration.x, imuBuf_.front()->linear_acceleration.y, imuBuf_.front()->linear_acceleration.z);
-                    cv::Point3f gyr(imuBuf_.front()->angular_velocity.x, imuBuf_.front()->angular_velocity.y, imuBuf_.front()->angular_velocity.z);
-                    vImuMeas.push_back(ORB_SLAM3::IMU::Point(acc, gyr, t));
-                    imuBuf_.pop();
-                }
-            }
-            bufMutex_.unlock();
-
-            if (bClahe_)
-            {
-                clahe_->apply(imLeft, imLeft);
-                clahe_->apply(imRight, imRight);
-            }
-
-            if (doRectify_)
-            {
-                cv::remap(imLeft, imLeft, M1l_, M2l_, cv::INTER_LINEAR);
-                cv::remap(imRight, imRight, M1r_, M2r_, cv::INTER_LINEAR);
-            }
-
-            SLAM_->TrackStereo(imLeft, imRight, tImLeft, vImuMeas);
-
-            // Publish the rectified/equalized left image actually handed to
-            // SLAM, plus the current snapshot of the active map.
-            rclcpp::Time stamp(stampLeft);
-            visualization_->PublishCurrentFrame(imLeft, stamp, "mono8");
-            visualization_->PublishMapPoints(SLAM_, stamp);
-
-            std::chrono::milliseconds tSleep(1);
-            std::this_thread::sleep_for(tSleep);
         }
+
+        if (!msgLeft)
+        {
+            std::this_thread::sleep_for(tSleep);
+            continue;
+        }
+
+        const double tImLeft = Utility::StampToSec(msgLeft->header.stamp);
+
+        cv::Mat imLeft = GetImage(msgLeft);
+        cv::Mat imRight = GetImage(msgRight);
+        if (imLeft.empty() || imRight.empty())
+            continue;
+
+        vector<ORB_SLAM3::IMU::Point> vImuMeas;
+        {
+            // Load imu measurements up to the image timestamp
+            std::lock_guard<std::mutex> lock(bufMutex_);
+            while (!imuBuf_.empty() && Utility::StampToSec(imuBuf_.front()->header.stamp) <= tImLeft)
+            {
+                const ImuMsg::SharedPtr &imu = imuBuf_.front();
+                double t = Utility::StampToSec(imu->header.stamp);
+                cv::Point3f acc(imu->linear_acceleration.x, imu->linear_acceleration.y, imu->linear_acceleration.z);
+                cv::Point3f gyr(imu->angular_velocity.x, imu->angular_velocity.y, imu->angular_velocity.z);
+                vImuMeas.push_back(ORB_SLAM3::IMU::Point(acc, gyr, t));
+                imuBuf_.pop_front();
+            }
+        }
+
+        if (bClahe_)
+        {
+            clahe_->apply(imLeft, imLeft);
+            clahe_->apply(imRight, imRight);
+        }
+
+        if (doRectify_)
+        {
+            cv::remap(imLeft, imLeft, M1l_, M2l_, cv::INTER_LINEAR);
+            cv::remap(imRight, imRight, M1r_, M2r_, cv::INTER_LINEAR);
+        }
+
+        Sophus::SE3f Tcw = SLAM_->TrackStereo(imLeft, imRight, tImLeft, vImuMeas);
+
+        // Publish the rectified/equalized left image actually handed to
+        // SLAM, plus the current snapshot of the active map (anchored to the
+        // origin KF, so the IMU-init gravity alignment does not rotate it).
+        rclcpp::Time stamp(msgLeft->header.stamp);
+        visualization_->PublishCurrentFrame(imLeft, stamp, "mono8", SLAM_);
+        visualization_->PublishMapPoints(SLAM_, stamp, true);
+        visualization_->PublishOdometry(SLAM_, Tcw, stamp, true);
     }
 }
