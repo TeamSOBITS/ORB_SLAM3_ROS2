@@ -39,6 +39,9 @@ private:
     void GrabImu(const ImuMsg::SharedPtr msg);
     void GrabStereo(const ImageMsg::SharedPtr msgLeft, const ImageMsg::SharedPtr msgRight);
     cv::Mat GetImage(const ImageMsg::SharedPtr msg);
+    // Color copy of `msg` for map point colors, with its encoding ("mono8"
+    // if the input has no color, empty on failure).
+    cv::Mat GetColorImage(const ImageMsg::SharedPtr msg, std::string &encoding);
     void SyncWithImu();
 
     rclcpp::Subscription<ImuMsg>::SharedPtr subImu_;

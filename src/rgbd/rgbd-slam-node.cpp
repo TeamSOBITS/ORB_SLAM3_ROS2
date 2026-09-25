@@ -54,6 +54,7 @@ void RgbdSlamNode::GrabRGBD(const ImageMsg::SharedPtr msgRGB, const ImageMsg::Sh
 
     // Publish the RGB frame that was just handed to SLAM, plus the current
     // snapshot of the active map, for RViz2 visualization.
+    m_visualization->UpdateMapPointColors(cv_ptrRGB->image, cv_ptrRGB->encoding, m_SLAM);
     m_visualization->PublishCurrentFrame(cv_ptrRGB->image, msgRGB->header.stamp, cv_ptrRGB->encoding, m_SLAM);
     m_visualization->PublishMapPoints(m_SLAM, msgRGB->header.stamp);
 }

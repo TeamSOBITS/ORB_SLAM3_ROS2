@@ -5,7 +5,7 @@ Panels:
     Property Tree Widget:
       Expanded:
         - /Global Options1
-        - /MapPoints1/Topic1
+        - /Odometry1/Topic1
         - /CurrentFrame1/Topic1
         - /TF1/Frames1
       Splitter Ratio: 0.5
@@ -95,7 +95,7 @@ Visualization Manager:
         Durability Policy: Volatile
         Filter size: 10
         History Policy: Keep Last
-        Reliability Policy: Reliable
+        Reliability Policy: Best Effort
         Value: /orbslam3/path
       Value: true
     - Angle Tolerance: 0.10000000149011612
@@ -134,7 +134,7 @@ Visualization Manager:
         Durability Policy: Volatile
         Filter size: 10
         History Policy: Keep Last
-        Reliability Policy: Reliable
+        Reliability Policy: Best Effort
         Value: /orbslam3/odom
       Value: true
     - Class: rviz_default_plugins/Image
@@ -201,25 +201,25 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 16.91303825378418
+      Distance: 4.33432149887085
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
         Swap Stereo Eyes: false
         Value: false
       Focal Point:
-        X: 2.4855988025665283
-        Y: 0.40906059741973877
-        Z: -0.6330438256263733
+        X: 0.048734504729509354
+        Y: -0.23504327237606049
+        Z: 0.051906321197748184
       Focal Shape Fixed Size: true
       Focal Shape Size: 0.05000000074505806
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: -0.08479749411344528
+      Pitch: -0.44479674100875854
       Target Frame: <Fixed Frame>
       Value: Orbit (rviz)
-      Yaw: 4.623153209686279
+      Yaw: 4.543150424957275
     Saved: ~
 Window Geometry:
   CurrentFrame:
@@ -233,5 +233,5 @@ Window Geometry:
   Views:
     collapsed: false
   Width: 1400
-  X: 219
-  Y: 143
+  X: 247
+  Y: 68

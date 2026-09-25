@@ -124,6 +124,24 @@ cv::Mat StereoInertialNode::GetImage(const ImageMsg::SharedPtr msg)
     }
 }
 
+cv::Mat StereoInertialNode::GetColorImage(const ImageMsg::SharedPtr msg, std::string &encoding)
+{
+    try
+    {
+        if (sensor_msgs::image_encodings::isColor(msg->encoding))
+        {
+            encoding = sensor_msgs::image_encodings::RGB8;
+            return cv_bridge::toCvShare(msg, encoding)->image.clone();
+        }
+    }
+    catch (cv_bridge::Exception &e)
+    {
+        RCLCPP_ERROR(this->get_logger(), "cv_bridge exception: %s", e.what());
+    }
+    encoding = sensor_msgs::image_encodings::MONO8;
+    return cv::Mat();
+}
+
 void StereoInertialNode::SyncWithImu()
 {
     const std::chrono::milliseconds tSleep(1);
@@ -178,6 +196,10 @@ void StereoInertialNode::SyncWithImu()
             }
         }
 
+        // Un-equalized color left image, for the map point colors.
+        std::string colorEncoding;
+        cv::Mat imLeftColor = GetColorImage(msgLeft, colorEncoding);
+
         if (bClahe_)
         {
             clahe_->apply(imLeft, imLeft);
@@ -188,6 +210,8 @@ void StereoInertialNode::SyncWithImu()
         {
             cv::remap(imLeft, imLeft, M1l_, M2l_, cv::INTER_LINEAR);
             cv::remap(imRight, imRight, M1r_, M2r_, cv::INTER_LINEAR);
+            if (!imLeftColor.empty())
+                cv::remap(imLeftColor, imLeftColor, M1l_, M2l_, cv::INTER_LINEAR);
         }
 
         Sophus::SE3f Tcw = SLAM_->TrackStereo(imLeft, imRight, tImLeft, vImuMeas);
@@ -196,6 +220,10 @@ void StereoInertialNode::SyncWithImu()
         // SLAM, plus the current snapshot of the active map (anchored to the
         // origin KF, so the IMU-init gravity alignment does not rotate it).
         rclcpp::Time stamp(msgLeft->header.stamp);
+        if (!imLeftColor.empty())
+            visualization_->UpdateMapPointColors(imLeftColor, colorEncoding, SLAM_);
+        else
+            visualization_->UpdateMapPointColors(imLeft, "mono8", SLAM_);
         visualization_->PublishCurrentFrame(imLeft, stamp, "mono8", SLAM_);
         visualization_->PublishMapPoints(SLAM_, stamp, true);
         visualization_->PublishOdometry(SLAM_, Tcw, stamp, true);

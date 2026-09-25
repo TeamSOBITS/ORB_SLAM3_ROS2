@@ -1,5 +1,7 @@
 #include "orbslam3-visualization.hpp"
 
+#include <algorithm>
+
 #include <cv_bridge/cv_bridge.h>
 #include <opencv2/imgproc/imgproc.hpp>
 #include <sensor_msgs/point_cloud2_iterator.hpp>
@@ -41,12 +43,83 @@ ORB_SLAM3::KeyFrame *Visualization::FindOriginKF(const std::vector<ORB_SLAM3::Ma
     return nullptr;
 }
 
+void Visualization::UpdateMapPointColors(const cv::Mat &image, const std::string &encoding,
+                                         ORB_SLAM3::System *pSLAM)
+{
+    if (!pSLAM || image.empty() || image.depth() != CV_8U)
+        return;
+
+    // Channel indices of R, G, B in a pixel.
+    int ir, ig, ib;
+    if (encoding == "mono8" && image.channels() == 1)
+        ir = ig = ib = 0;
+    else if ((encoding == "rgb8" && image.channels() == 3) || (encoding == "rgba8" && image.channels() == 4))
+        ir = 0, ig = 1, ib = 2;
+    else if ((encoding == "bgr8" && image.channels() == 3) || (encoding == "bgra8" && image.channels() == 4))
+        ir = 2, ig = 1, ib = 0;
+    else
+        return;
+
+    // Keypoints live in the (possibly resized) image ORB-SLAM3 tracked.
+    const float scale = pSLAM->GetImageScale();
+    const float invScale = scale > 0.f ? 1.f / scale : 1.f;
+
+    const std::vector<cv::KeyPoint> vKeys = pSLAM->GetTrackedKeyPointsUn();
+    const std::vector<ORB_SLAM3::MapPoint *> vpMPs = pSLAM->GetTrackedMapPoints();
+    const size_t n = std::min(vKeys.size(), vpMPs.size());
+    const int nChannels = image.channels();
+    for (size_t i = 0; i < n; ++i)
+    {
+        ORB_SLAM3::MapPoint *pMP = vpMPs[i];
+        if (!pMP || pMP->isBad())
+            continue;
+
+        ColorAcc &acc = point_colors_[pMP->mnId];
+        if (acc.n >= kMaxColorSamples)
+            continue;
+
+        const int u = cvRound(vKeys[i].pt.x * invScale);
+        const int v = cvRound(vKeys[i].pt.y * invScale);
+        if (u < 0 || v < 0 || u >= image.cols || v >= image.rows)
+            continue;
+
+        const uint8_t *px = image.ptr<uint8_t>(v) + u * nChannels;
+        acc.sum_r += px[ir];
+        acc.sum_g += px[ig];
+        acc.sum_b += px[ib];
+        ++acc.n;
+    }
+}
+
+void Visualization::PruneColors(const std::vector<ORB_SLAM3::MapPoint *> &vpMapPoints)
+{
+    std::unordered_map<long unsigned int, ColorAcc> kept;
+    kept.reserve(vpMapPoints.size());
+    for (ORB_SLAM3::MapPoint *pMP : vpMapPoints)
+    {
+        if (!pMP || pMP->isBad())
+            continue;
+        auto it = point_colors_.find(pMP->mnId);
+        if (it != point_colors_.end())
+            kept.emplace(it->first, it->second);
+    }
+    point_colors_.swap(kept);
+    color_prune_size_ = std::max<size_t>(10000, 2 * point_colors_.size());
+}
+
 void Visualization::PublishMapPoints(ORB_SLAM3::System *pSLAM, const rclcpp::Time &stamp, bool anchor_to_origin_kf)
 {
-    if (map_points_pub_->get_subscription_count() == 0)
+    const bool hasSubscribers = map_points_pub_->get_subscription_count() > 0;
+    const bool needPrune = point_colors_.size() > color_prune_size_;
+    if (!hasSubscribers && !needPrune)
         return;
 
     std::vector<ORB_SLAM3::MapPoint *> vpMapPoints = pSLAM->GetAllMapPoints();
+
+    if (needPrune)
+        PruneColors(vpMapPoints);
+    if (!hasSubscribers)
+        return;
 
     // World -> origin KF camera (identity unless anchoring). All points belong
     // to the active map, so any valid point gives access to it.
@@ -66,12 +139,15 @@ void Visualization::PublishMapPoints(ORB_SLAM3::System *pSLAM, const rclcpp::Tim
     cloud.is_dense = true;
 
     sensor_msgs::PointCloud2Modifier modifier(cloud);
-    modifier.setPointCloud2FieldsByString(1, "xyz");
+    modifier.setPointCloud2FieldsByString(2, "xyz", "rgb");
     modifier.resize(vpMapPoints.size());
 
     sensor_msgs::PointCloud2Iterator<float> iter_x(cloud, "x");
     sensor_msgs::PointCloud2Iterator<float> iter_y(cloud, "y");
     sensor_msgs::PointCloud2Iterator<float> iter_z(cloud, "z");
+    sensor_msgs::PointCloud2Iterator<uint8_t> iter_r(cloud, "r");
+    sensor_msgs::PointCloud2Iterator<uint8_t> iter_g(cloud, "g");
+    sensor_msgs::PointCloud2Iterator<uint8_t> iter_b(cloud, "b");
 
     size_t nValid = 0;
     for (ORB_SLAM3::MapPoint *pMP : vpMapPoints)
@@ -87,9 +163,26 @@ void Visualization::PublishMapPoints(ORB_SLAM3::System *pSLAM, const rclcpp::Tim
         *iter_y = pos.y();
         *iter_z = pos.z();
 
+        // Points never sampled stay white, as in the previous flat display.
+        uint8_t r = 255, g = 255, b = 255;
+        auto it = point_colors_.find(pMP->mnId);
+        if (it != point_colors_.end() && it->second.n > 0)
+        {
+            const ColorAcc &acc = it->second;
+            r = static_cast<uint8_t>(acc.sum_r / acc.n);
+            g = static_cast<uint8_t>(acc.sum_g / acc.n);
+            b = static_cast<uint8_t>(acc.sum_b / acc.n);
+        }
+        *iter_r = r;
+        *iter_g = g;
+        *iter_b = b;
+
         ++iter_x;
         ++iter_y;
         ++iter_z;
+        ++iter_r;
+        ++iter_g;
+        ++iter_b;
         ++nValid;
     }
 

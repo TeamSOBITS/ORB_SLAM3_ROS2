@@ -26,6 +26,8 @@
       <ul>
         <li><a href="#slamの起動方法">SLAMの起動方法</a></li>
         <li><a href="#出力トピック">出力トピック</a></li>
+        <li><a href="#monoモード">monoモード</a></li>
+        <li><a href="#imuの入力">IMUの入力</a></li>
         <li><a href="#stereo-inertialモードの初期化">stereo-inertialモードの初期化</a></li>
         <li><a href="#自己位置推定の精度計測方法">自己位置推定の精度計測方法</a></li>
         <li><a href="#ros2-runでの起動方法">ros2 runでの起動方法</a></li>
@@ -39,7 +41,7 @@
 
 ## 概要
 ORB-SLAM3をROS 2で使うためのラッパーパッケージです．
-Int-Ball2 simulatorのステレオカメラ・IMUを入力として，`stereo`モードと`stereo-inertial`モードでVisual SLAMを行い，点群・カメラ画像・自己位置（odom）をRViz2で確認できます．
+Int-Ball2 simulatorのメインカメラ・ステレオカメラ・IMUを入力として，`mono`モード，`stereo`モード，`stereo-inertial`モードでVisual SLAMを行い，点群・カメラ画像・自己位置（odom）をRViz2で確認できます．
 
 - launchファイル1つで`mono`，`rgbd`，`stereo`，`stereo-inertial`を切り替えて起動できます
 - 点群・特徴点付きの画像・自己位置・軌跡をROS 2トピックとして出力し，RViz2で表示できます
@@ -106,6 +108,10 @@ Int-Ball2 simulatorのステレオカメラ・IMUを入力として，`stereo`�
 ## 実行・起動方法
 `mode`を指定してlaunchを起動します．RViz2も同時に起動し，点群・画像・軌跡が表示されます．
 
+単眼SLAM
+```sh
+ros2 launch orbslam3 orbslam3.launch.py mode:=mono
+```
 ステレオSLAM
 ```sh
 ros2 launch orbslam3 orbslam3.launch.py mode:=stereo
@@ -121,7 +127,7 @@ ros2 launch orbslam3 orbslam3.launch.py mode:=stereo-inertial
 | --- | --- | --- |
 | `mode` | SLAMのモード（`mono`，`rgbd`，`stereo`，`stereo-inertial`） | `stereo` |
 | `vocabulary_file` | ORBボキャブラリファイルのパス | `~/ORB_SLAM3/Vocabulary/ORBvoc.txt` |
-| `config_file` | 設定YAML（絶対パス，または[config](config)内のファイル名）．省略時は`mode`に応じて選択 | `stereo`：[stereo.yaml](config/stereo.yaml)<br>`stereo-inertial`：[stereo_imu.yaml](config/stereo_imu.yaml) |
+| `config_file` | 設定YAML（絶対パス，または[config](config)内のファイル名）．省略時は`mode`に応じて選択 | `mono`：[mono.yaml](config/mono.yaml)<br>`stereo`：[stereo.yaml](config/stereo.yaml)<br>`stereo-inertial`：[stereo_imu.yaml](config/stereo_imu.yaml) |
 | `rectify` | ステレオ画像を平行化するか | `false` |
 | `equalize` | 画像にCLAHEをかけるか（`stereo-inertial`のみ） | `false` |
 | `use_sim_time` | シミュレーション時刻を使うか | `true` |
@@ -130,7 +136,8 @@ ros2 launch orbslam3 orbslam3.launch.py mode:=stereo-inertial
 | `right_topic` | 右カメラの画像トピック | `/camera_left/image_raw` |
 | `imu_topic` | IMUトピック（`stereo-inertial`のみ） | `/imu/imu` |
 | `imu_msg_type` | IMUの型（`sensor_msgs`，`ib2`）．`ib2`の場合は`ib2_msgs/IMU`を`sensor_msgs/Imu`に変換するノードも起動 | `ib2` |
-| `camera_topic` | 画像トピック（`mono`のみ） | `camera` |
+| `camera_topic` | 画像トピック（`mono`のみ） | `/camera_main/image_raw` |
+| `camera_info_topic` | カメラ情報トピック（`mono`のみ）．起動時に設定YAMLの内部パラメータと照合 | `/camera_main/camera_info` |
 | `rgb_topic`，`depth_topic` | RGB・深度画像トピック（`rgbd`のみ） | `camera/rgb`，`camera/depth` |
 
 > Int-Ball2では`cameraR_link`（`/camera_right`）が物理的に左側のカメラのため，左右のトピックを入れ替えて既定値にしています．
@@ -159,7 +166,26 @@ ros2 launch orbslam3 orbslam3.launch.py mode:=stereo config_file:=stereo.yaml
 | `/orbslam3/path` | `nav_msgs/Path` | 自己位置の軌跡．マップがリセットされると消去 |
 | `/orbslam3/imu` | `sensor_msgs/Imu` | `ib2_msgs/IMU`から変換したIMU（`imu_msg_type:=ib2`のとき） |
 
-座標系`map`は，アクティブマップの最初の左カメラの光学座標系（x：右，y：下，z：前）です．`stereo-inertial`モードでもIMU初期化によって点群・軌跡が回転しないように補正しています．
+座標系`map`は，アクティブマップの最初の左カメラの光学座標系（x：右，y：下，z：前）です（`mono`モードでは入力カメラ）．`stereo-inertial`モードでもIMU初期化によって点群・軌跡が回転しないように補正しています．
+
+<p align="right">(<a href="#readme-top">上に戻る</a>)</p>
+
+### IMUの入力
+`stereo-inertial`モードは`sensor_msgs/Imu`しか受け取れません．Int-Ball2のIMU（`/imu/imu`）は`ib2_msgs/IMU`のため，`imu_msg_type:=ib2`（既定値）では変換ノード[ib2_imu_relay.py](scripts/ib2_imu_relay.py)を起動し，`/orbslam3/imu`に変換してSLAMに入力します．
+
+| トピック | 型 | 内容 |
+| --- | --- | --- |
+| `/imu/imu` | `ib2_msgs/IMU` | シミュレータのIMU（約93Hz）．`stamp`，`acc_x..z`，`gyro_x..z`，`temperature` |
+| `/orbslam3/imu` | `sensor_msgs/Imu` | `/imu/imu`を変換したIMU．SLAMの入力 |
+
+変換ノードは以下のみを行い，値の座標変換・単位変換・フィルタは行いません．
+
+- `header.stamp`に`stamp`をそのまま入れます
+- `header.frame_id`を`imu_link`にします（`body`→`imu_link`は恒等変換のため，軸は機体座標系と同じ）
+- 加速度・角速度をそのままコピーします
+- 姿勢は含まれないため，`orientation_covariance[0]`を`-1`にします．`temperature`は捨てます
+
+`imu_msg_type:=sensor_msgs`の場合は変換ノードを起動せず，`imu_topic`を直接SLAMに入力します．
 
 <p align="right">(<a href="#readme-top">上に戻る</a>)</p>
 
@@ -222,6 +248,7 @@ Int-Ball2 simulatorで`stereo-inertial`モードを使う際の詳細（カメ�
 | `sophus/se3.hpp`が見つからない | [インストール方法](#インストール方法)の手順2でSophusをインストールする |
 | `not enough acceleration`が出続けてマップが作られない | 設定YAMLに`IMU.fastInit: 1`を追加する（[stereo_imu.yaml](config/stereo_imu.yaml)は設定済み） |
 | `Not enough motion for initializing. Reseting...`でリセットを繰り返す | [stereo-inertialモードの初期化](#stereo-inertialモードの初期化)のとおり大きな並進を与える |
+| `camera_info (...) does not match settings`が出る | `mono`モードで`camera_info`と設定YAMLの内部パラメータが異なる．[mono.yaml](config/mono.yaml)の`Camera.fx`などを`camera_info`の値に合わせる |
 | RViz2で点群・軌跡が表示されない | Fixed Frameが`map`になっているか，SLAMのログに`New Map created`が出ているかを確認する |
 
 <p align="right">(<a href="#readme-top">上に戻る</a>)</p>
