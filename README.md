@@ -133,7 +133,6 @@ ros2 launch orbslam3 orbslam3.launch.py mode:=stereo-inertial
 | `camera_topic` | 画像トピック（`mono`のみ） | `camera` |
 | `rgb_topic`，`depth_topic` | RGB・深度画像トピック（`rgbd`のみ） | `camera/rgb`，`camera/depth` |
 
-> [!NOTE]
 > Int-Ball2では`cameraR_link`（`/camera_right`）が物理的に左側のカメラのため，左右のトピックを入れ替えて既定値にしています．
 
 #### 使用例
