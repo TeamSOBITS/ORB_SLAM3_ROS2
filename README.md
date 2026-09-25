@@ -41,8 +41,8 @@
 ORB-SLAM3をROS 2で使うためのラッパーパッケージです．
 Int-Ball2 simulatorのステレオカメラ・IMUを入力として，`stereo`モードと`stereo-inertial`モードでVisual SLAMを行い，点群・カメラ画像・自己位置（odom）をRViz2で確認できます．
 
-- launchファイル1つで`mono`，`rgbd`，`stereo`，`stereo-inertial`を切り替えて起動できます（既定値はInt-Ball2 simulator向け）
-- 点群・特徴点付きの画像・自己位置・軌跡をROS 2トピックとして出力し，RViz2で表示します（Pangolinのビューアは使いません）
+- launchファイル1つで`mono`，`rgbd`，`stereo`，`stereo-inertial`を切り替えて起動できます
+- 点群・特徴点付きの画像・自己位置・軌跡をROS 2トピックとして出力し，RViz2で表示できます
 - Int-Ball2のIMU（`ib2_msgs/IMU`）を`sensor_msgs/Imu`に変換して`stereo-inertial`モードに入力します
 - シミュレータの真値と比較して，自己位置推定の精度を計測できます
 
@@ -62,17 +62,16 @@ Int-Ball2 simulatorのステレオカメラ・IMUを入力として，`stereo`�
 | Python | 3.10 |
 | OpenCV | 4.5.4 |
 
-Int-Ball2 simulatorと組み合わせて使う場合は，[intball2_common](https://github.com/TeamSOBITS/intball2_common)（`ib2_msgs`，`move_relative`など）も必要です．
-
 <p align="right">(<a href="#readme-top">上に戻る</a>)</p>
 
 ### インストール方法
 
 1. ORB-SLAM3本体（Humble対応版）をcloneしてビルドします．
-   本パッケージは本体の`System::GetAllMapPoints()`を使うため，こちらのforkを使ってください．
    ```sh
    cd ~
    git clone -b humble-devel https://github.com/yuakaneda/ORB_SLAM3.git
+   ```
+   ```sh
    cd ORB_SLAM3
    ./build.sh
    ```
@@ -104,14 +103,15 @@ Int-Ball2 simulatorと組み合わせて使う場合は，[intball2_common](http
 
 <p align="right">(<a href="#readme-top">上に戻る</a>)</p>
 
-## 実行・操作方法
-はじめにInt‑Ball2 simulatorを起動します．
-次にROS2 Bridgeコンテナを起動します．
-
-### SLAMの起動方法
+## 実行・起動方法
 `mode`を指定してlaunchを起動します．RViz2も同時に起動し，点群・画像・軌跡が表示されます．
+
+ステレオSLAM
 ```sh
 ros2 launch orbslam3 orbslam3.launch.py mode:=stereo
+```
+ステレオSLAM＋IMU
+```sh
 ros2 launch orbslam3 orbslam3.launch.py mode:=stereo-inertial
 ```
 
@@ -165,11 +165,7 @@ ros2 launch orbslam3 orbslam3.launch.py mode:=stereo config_file:=stereo.yaml
 <p align="right">(<a href="#readme-top">上に戻る</a>)</p>
 
 ### stereo-inertialモードの初期化
-ORB-SLAM3はIMU初期化の完了（約10秒分の移動）までに機体がほぼ静止すると，マップをリセットします．Int-Ball2は移動が遅いため，起動直後は大きな並進を続けて与えてください．
-```sh
-ros2 run intball2_programs move_relative -x 1.0
-ros2 run intball2_programs move_relative -x -1.0
-```
+ORB-SLAM3はIMU初期化の完了（約10秒分の移動）までに機体がほぼ静止すると，マップをリセットします．
 SLAMのログに`end VIBA 2`が出れば初期化は完了です．以後は静止してもリセットされません．
 
 <p align="right">(<a href="#readme-top">上に戻る</a>)</p>
@@ -201,24 +197,21 @@ ros2 run orbslam3 odom_eval.py --ros-args -p csv_path:=$HOME/stereo_eval.csv
 ### ros2 runでの起動方法
 launchを使わずに各ノードを直接起動することもできます．
 ```sh
+# 単眼
 ros2 run orbslam3 mono PATH_TO_VOCABULARY PATH_TO_YAML_CONFIG_FILE
+```
+```sh
+# RGBD
 ros2 run orbslam3 rgbd PATH_TO_VOCABULARY PATH_TO_YAML_CONFIG_FILE
+```
+```sh
+# ステレオ
 ros2 run orbslam3 stereo PATH_TO_VOCABULARY PATH_TO_YAML_CONFIG_FILE BOOL_RECTIFY
+```
+```sh
+# ステレオ＋IMU
 ros2 run orbslam3 stereo-inertial PATH_TO_VOCABULARY PATH_TO_YAML_CONFIG_FILE BOOL_RECTIFY [BOOL_EQUALIZE]
 ```
-
-<p align="right">(<a href="#readme-top">上に戻る</a>)</p>
-
-## 計測結果
-Int-Ball2 simulator上で`move_relative`により同じ動作（総移動距離 約5 m，最大変位 約1 m）を与え，両モードの自己位置推定を真値と比較しました．
-
-| 指標 | stereo | stereo-inertial |
-| --- | --- | --- |
-| 位置誤差 RMSE | 2.5 mm | 1.4 mm |
-| 位置誤差 最大 | 7.1 mm | 7.3 mm |
-| 姿勢誤差 平均 / 最大 | 0.06° / 0.28° | 0.04° / 0.13° |
-
-計測条件・データ・再現手順は[results/2026-09-24_stereo_vs_stereo_inertial](results/2026-09-24_stereo_vs_stereo_inertial/README.md)を参照してください．
 
 <p align="right">(<a href="#readme-top">上に戻る</a>)</p>
 
@@ -234,9 +227,9 @@ Int-Ball2 simulatorで`stereo-inertial`モードを使う際の詳細（カメ�
 
 <p align="right">(<a href="#readme-top">上に戻る</a>)</p>
 
-## 謝辞
-本レポジトリは[zang09/ORB_SLAM3_ROS2](https://github.com/zang09/ORB_SLAM3_ROS2)（[curryc/ros2_orbslam3](https://github.com/curryc/ros2_orbslam3)をもとに`stereo-inertial`モードを追加したもの）をもとに，ROS 2 Humble・Int-Ball2 simulator向けに改変したものです．
-ORB-SLAM3は[UZ-SLAMLab/ORB_SLAM3](https://github.com/UZ-SLAMLab/ORB_SLAM3)を使用しています．
+## 参考文献
+[zang09/ORB_SLAM3_ROS2](https://github.com/zang09/ORB_SLAM3_ROS2) \
+[UZ-SLAMLab/ORB_SLAM3](https://github.com/UZ-SLAMLab/ORB_SLAM3)
 
 <p align="right">(<a href="#readme-top">上に戻る</a>)</p>
 
