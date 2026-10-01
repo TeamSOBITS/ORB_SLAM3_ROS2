@@ -14,6 +14,7 @@
 
 #include "utility.hpp"
 #include "orbslam3-visualization.hpp"
+#include "orbslam3-map-saver.hpp"
 
 class MonocularSlamNode : public rclcpp::Node
 {
@@ -43,6 +44,8 @@ private:
     rclcpp::Subscription<CameraInfoMsg>::SharedPtr m_camera_info_subscriber;
 
     std::shared_ptr<orbslam3_ros2::Visualization> m_visualization;
+
+    std::shared_ptr<orbslam3_ros2::MapSaver> m_mapSaver;
 };
 
 #endif

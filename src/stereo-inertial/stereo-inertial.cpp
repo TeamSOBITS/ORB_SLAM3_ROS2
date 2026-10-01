@@ -37,7 +37,11 @@ int main(int argc, char **argv)
     auto node = std::make_shared<StereoInertialNode>(&pSLAM, argv[2], argv[3], argv[4]);
     std::cout << "============================" << std::endl;
 
-    rclcpp::spin(node);
+    // Multi-threaded so the IMU / image callbacks keep buffering while a
+    // /orbslam3/save_map request (own callback group) is being served.
+    rclcpp::executors::MultiThreadedExecutor executor;
+    executor.add_node(node);
+    executor.spin();
     rclcpp::shutdown();
 
     return 0;

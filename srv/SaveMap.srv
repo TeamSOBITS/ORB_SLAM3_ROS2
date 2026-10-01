@@ -1,0 +1,10 @@
+# Saves the current ORB-SLAM3 Atlas to <map_dir>/<map_name>.osa together with
+# <map_dir>/<map_name>.yaml, a copy of the node's settings YAML whose
+# System.LoadAtlasFromFile points at the saved map.
+string map_dir
+string map_name
+---
+bool success
+string message
+string osa_path
+string yaml_path

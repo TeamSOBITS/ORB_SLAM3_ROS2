@@ -35,6 +35,8 @@ StereoSlamNode::StereoSlamNode(
     );
 
     m_visualization = std::make_shared<orbslam3_ros2::Visualization>(this);
+    m_mapSaver = std::make_shared<orbslam3_ros2::MapSaver>(this, m_SLAM, strSettingsFile);
+    orbslam3_ros2::SetupLocalizationMode(this, m_SLAM);
 
     slam_path.header.frame_id = "map";
 
@@ -225,6 +227,9 @@ void StereoSlamNode::GrabStereo(
         imRight = cv_ptrRight->image;
     }
 
+    // Held until the map has been read for visualization; /orbslam3/save_map
+    // takes it too.
+    std::lock_guard<std::mutex> lock(m_mapSaver->TrackMutex());
     Tcw = m_SLAM->TrackStereo(
         imLeft,
         imRight,

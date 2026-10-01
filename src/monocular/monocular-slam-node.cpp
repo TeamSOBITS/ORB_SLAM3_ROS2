@@ -23,6 +23,7 @@ MonocularSlamNode::MonocularSlamNode(ORB_SLAM3::System* pSLAM, const std::string
         std::bind(&MonocularSlamNode::CheckCameraInfo, this, _1));
 
     m_visualization = std::make_shared<orbslam3_ros2::Visualization>(this);
+    m_mapSaver = std::make_shared<orbslam3_ros2::MapSaver>(this, m_SLAM, m_settingsFile);
 }
 
 MonocularSlamNode::~MonocularSlamNode()
@@ -82,6 +83,9 @@ void MonocularSlamNode::GrabImage(const ImageMsg::SharedPtr msg)
         return;
     }
 
+    // Held until the map has been read for visualization; /orbslam3/save_map
+    // takes it too.
+    std::lock_guard<std::mutex> lock(m_mapSaver->TrackMutex());
     Sophus::SE3f Tcw = m_SLAM->TrackMonocular(m_cvImPtr->image, Utility::StampToSec(msg->header.stamp));
 
     // Publish the same image that was just handed to SLAM, the current

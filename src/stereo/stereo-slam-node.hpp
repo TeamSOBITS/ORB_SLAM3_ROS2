@@ -28,6 +28,7 @@
 
 #include "utility.hpp"
 #include "orbslam3-visualization.hpp"
+#include "orbslam3-map-saver.hpp"
 
 class StereoSlamNode : public rclcpp::Node
 {
@@ -98,6 +99,8 @@ private:
     > syncApproximate;
 
     std::shared_ptr<orbslam3_ros2::Visualization> m_visualization;
+
+    std::shared_ptr<orbslam3_ros2::MapSaver> m_mapSaver;
 };
 
 #endif

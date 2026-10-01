@@ -26,6 +26,8 @@
       <ul>
         <li><a href="#slamの起動方法">SLAMの起動方法</a></li>
         <li><a href="#出力トピック">出力トピック</a></li>
+        <li><a href="#マップの保存方法">マップの保存方法</a></li>
+        <li><a href="#保存したマップでの自己位置推定">保存したマップでの自己位置推定</a></li>
         <li><a href="#monoモード">monoモード</a></li>
         <li><a href="#imuの入力">IMUの入力</a></li>
         <li><a href="#stereo-inertialモードの初期化">stereo-inertialモードの初期化</a></li>
@@ -46,6 +48,7 @@ Int-Ball2 simulatorのメインカメラ・ステレオカメラ・IMUを入力�
 - launchファイル1つで`mono`，`rgbd`，`stereo`，`stereo-inertial`を切り替えて起動できます
 - 点群・特徴点付きの画像・自己位置・軌跡をROS 2トピックとして出力し，RViz2で表示できます
 - Int-Ball2のIMU（`ib2_msgs/IMU`）を`sensor_msgs/Imu`に変換して`stereo-inertial`モードに入力します
+- 作成したマップをGUIから保存し，保存したマップを読み込んで自己位置推定（マップ固定）ができます
 - シミュレータの真値と比較して，自己位置推定の精度を計測できます
 
 <p align="right">(<a href="#readme-top">上に戻る</a>)</p>
@@ -132,6 +135,10 @@ ros2 launch orbslam3 orbslam3.launch.py mode:=stereo-inertial
 | `equalize` | 画像にCLAHEをかけるか（`stereo-inertial`のみ） | `false` |
 | `use_sim_time` | シミュレーション時刻を使うか | `true` |
 | `rviz` | RViz2を起動するか | `true` |
+| `map_gui` | マップ保存ウィンドウを起動するか | `true` |
+| `map_dir` | マップの保存先フォルダ（ウィンドウで変更可） | パッケージ直下の[map](map) |
+| `map_name` | マップ名の初期値（ウィンドウで変更可）．空なら`map_日付_時刻` | 空 |
+| `localization_only` | `config_file`で読み込んだマップを固定して自己位置推定のみ行うか（`stereo`，`stereo-inertial`のみ）．通常は[保存したマップでの自己位置推定](#保存したマップでの自己位置推定)のlaunchから使う | `false` |
 | `left_topic` | 左カメラの画像トピック | `/camera_right/image_raw` |
 | `right_topic` | 右カメラの画像トピック | `/camera_left/image_raw` |
 | `imu_topic` | IMUトピック（`stereo-inertial`のみ） | `/imu/imu` |
@@ -167,6 +174,88 @@ ros2 launch orbslam3 orbslam3.launch.py mode:=stereo config_file:=stereo.yaml
 | `/orbslam3/imu` | `sensor_msgs/Imu` | `ib2_msgs/IMU`から変換したIMU（`imu_msg_type:=ib2`のとき） |
 
 座標系`map`は，アクティブマップの最初の左カメラの光学座標系（x：右，y：下，z：前）です（`mono`モードでは入力カメラ）．`stereo-inertial`モードでもIMU初期化によって点群・軌跡が回転しないように補正しています．
+
+<p align="right">(<a href="#readme-top">上に戻る</a>)</p>
+
+### マップの保存方法
+`orbslam3.launch.py`を起動すると，RViz2と一緒に「ORB-SLAM3 Map Saver」ウィンドウ（[map_saver_gui.py](scripts/map_saver_gui.py)）が開きます．
+SLAMでマップを作成し，保存したいタイミングで**Save**を押すと，その時点のマップが保存されます．
+```sh
+ros2 launch orbslam3 orbslam3.launch.py mode:=stereo-inertial
+```
+
+| 項目 | 説明 |
+| --- | --- |
+| Map folder | 保存先フォルダ．直接入力するか「Browse...」で選択する．既定はパッケージ直下の[map](map) |
+| 保存済みマップの一覧 | Map folder内の保存済みマップ（`.osa`）を新しい順に表示する．クリックするとその名前がMap nameに入る |
+| Map name | 保存するマップ名．既定は`map_日付_時刻`．「New name」で現在時刻の名前に戻す |
+| Save | マップを保存する．同じ名前がある場合は上書きの確認が出る．保存中はトラッキングが一時停止する |
+
+保存されるファイルは次の2つです．
+
+| ファイル | 内容 |
+| --- | --- |
+| `<フォルダ>/<名前>.osa` | ORB-SLAM3のAtlas（キーフレーム・マップ点） |
+| `<フォルダ>/<名前>.yaml` | 起動時の設定YAMLのコピー．`System.LoadAtlasFromFile`に保存したマップ（絶対パス）が書き込まれる |
+
+GUIを使わずに，サービスで保存することもできます．
+```sh
+ros2 service call /orbslam3/save_map orbslam3/srv/SaveMap \
+  "{map_dir: $HOME/colcon_ws/src/ORB_SLAM3_ROS2/map, map_name: test}"
+```
+
+#### 使用例
+
+```sh
+# 保存先とマップ名を指定して起動
+ros2 launch orbslam3 orbslam3.launch.py mode:=stereo map_dir:=$HOME/maps map_name:=iss_jpm
+
+# マップ保存ウィンドウを出さずに起動
+ros2 launch orbslam3 orbslam3.launch.py mode:=stereo map_gui:=false
+```
+
+> マップは起動時の`mode`で作成されます（`mode`の既定値は`stereo`）．`stereo-inertial`で使うマップは`mode:=stereo-inertial`で作成してください．
+> マップにキーフレームがまだ無い（SLAMのログに`New Map created`が出る前）場合は保存できません．
+
+<p align="right">(<a href="#readme-top">上に戻る</a>)</p>
+
+### 保存したマップでの自己位置推定
+[orbslam3_localization.launch.py](launch/orbslam3_localization.launch.py)で保存したマップを読み込み，マップを更新せずに（マップ固定で）カメラ画像を保存したマップと照合して自己位置を求めます．
+```sh
+ros2 launch orbslam3 orbslam3_localization.launch.py mode:=stereo map_file:=<マップ名>
+```
+
+#### 引数一覧
+
+| 引数 | 説明 | デフォルト値 |
+| --- | --- | --- |
+| `mode` | `stereo`または`stereo-inertial`．マップを保存したときと同じモードを指定する（異なる場合は起動時にエラー） | `stereo` |
+| `map_file` | マップ名（`map_dir`内），または`<名前>.yaml`／`<名前>.osa`のパス | なし（必須） |
+| `map_dir` | `map_file`がマップ名のみのときに探すフォルダ | パッケージ直下の[map](map) |
+
+その他の`orbslam3.launch.py`の引数（トピック，`rviz`，`use_sim_time`など）もそのまま指定できます．内部では`orbslam3.launch.py`を`config_file:=<名前>.yaml`，`localization_only:=true`，`map_gui:=false`で起動します．
+
+起動後の動作は以下のとおりです．
+
+- 起動直後は自己位置が不明な状態から始まり，マップ作成時に通った場所がカメラに映ると位置合わせ（リローカライズ）されます．SLAMのログに`Localization in loaded map ...`が出ればマップの読み込みは完了です
+- 位置合わせされると`/orbslam3/odom`・`/orbslam3/path`が出力されます．座標系`map`はマップ作成時と同じです
+- `/orbslam3/map_points`には読み込んだマップの点群が出力されます
+- 見失っても新しいマップは作成せず，再び保存したマップと照合されるまで位置合わせを続けます
+- 自己位置推定はカメラ画像のみで行います（ORB-SLAM3の自己位置推定モードがIMUに対応していないため，`stereo-inertial`でもIMUは使いません）
+- マップは変更されず，終了時に上書き保存もされません
+
+#### 使用例
+
+```sh
+# mapフォルダ内のマップ名を指定して起動
+ros2 launch orbslam3 orbslam3_localization.launch.py mode:=stereo map_file:=map_20260930_183000
+
+# stereo-inertialで作成したマップをyamlのパスで指定して起動
+ros2 launch orbslam3 orbslam3_localization.launch.py mode:=stereo-inertial \
+  map_file:=$HOME/colcon_ws/src/ORB_SLAM3_ROS2/map/<マップ名>.yaml
+```
+
+> `orbslam3.launch.py`と`orbslam3_localization.launch.py`は同時に起動しないでください．同じノード名・トピックを使うため，RViz2の点群や軌跡が交互に切り替わって表示されます．
 
 <p align="right">(<a href="#readme-top">上に戻る</a>)</p>
 
@@ -237,6 +326,10 @@ ros2 run orbslam3 stereo PATH_TO_VOCABULARY PATH_TO_YAML_CONFIG_FILE BOOL_RECTIF
 # ステレオ＋IMU
 ros2 run orbslam3 stereo-inertial PATH_TO_VOCABULARY PATH_TO_YAML_CONFIG_FILE BOOL_RECTIFY [BOOL_EQUALIZE]
 ```
+```sh
+# 保存したマップでの自己位置推定（ステレオ，ステレオ＋IMUのみ）
+ros2 run orbslam3 stereo PATH_TO_VOCABULARY PATH_TO_MAP_YAML BOOL_RECTIFY --ros-args -p localization_only:=true
+```
 
 <p align="right">(<a href="#readme-top">上に戻る</a>)</p>
 
@@ -250,6 +343,11 @@ Int-Ball2 simulatorで`stereo-inertial`モードを使う際の詳細（カメ�
 | `Not enough motion for initializing. Reseting...`でリセットを繰り返す | [stereo-inertialモードの初期化](#stereo-inertialモードの初期化)のとおり大きな並進を与える |
 | `camera_info (...) does not match settings`が出る | `mono`モードで`camera_info`と設定YAMLの内部パラメータが異なる．[mono.yaml](config/mono.yaml)の`Camera.fx`などを`camera_info`の値に合わせる |
 | RViz2で点群・軌跡が表示されない | Fixed Frameが`map`になっているか，SLAMのログに`New Map created`が出ているかを確認する |
+| マップ保存時に`map not saved: the active map has no KeyFrames yet`が出る | マップの作成前に保存している．SLAMのログに`New Map created`が出てから保存する |
+| `has no IMU.* settings: the map was saved in 'stereo' mode`が出る | `stereo`で作成したマップを`stereo-inertial`で開いている．`mode:=stereo`で起動するか，`mode:=stereo-inertial`でマップを作り直す（逆の場合も同様） |
+| `localization_only: no map was loaded`が出て終了する | `config_file`に`System.LoadAtlasFromFile`が無い．[保存したマップでの自己位置推定](#保存したマップでの自己位置推定)のlaunchを使う |
+| 自己位置推定で`/orbslam3/odom`が出ない | まだ位置合わせされていない．マップ作成時に通った場所をカメラに映す |
+| RViz2の点群が点滅する | `orbslam3.launch.py`と`orbslam3_localization.launch.py`を同時に起動している．どちらか一方のみ起動する |
 
 <p align="right">(<a href="#readme-top">上に戻る</a>)</p>
 

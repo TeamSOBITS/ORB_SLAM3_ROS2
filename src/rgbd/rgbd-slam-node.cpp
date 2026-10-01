@@ -4,7 +4,7 @@
 
 using std::placeholders::_1;
 
-RgbdSlamNode::RgbdSlamNode(ORB_SLAM3::System* pSLAM)
+RgbdSlamNode::RgbdSlamNode(ORB_SLAM3::System* pSLAM, const std::string &strSettingsFile)
 :   Node("ORB_SLAM3_ROS2"),
     m_SLAM(pSLAM)
 {
@@ -15,6 +15,7 @@ RgbdSlamNode::RgbdSlamNode(ORB_SLAM3::System* pSLAM)
     syncApproximate->registerCallback(&RgbdSlamNode::GrabRGBD, this);
 
     m_visualization = std::make_shared<orbslam3_ros2::Visualization>(this);
+    m_mapSaver = std::make_shared<orbslam3_ros2::MapSaver>(this, m_SLAM, strSettingsFile);
 }
 
 RgbdSlamNode::~RgbdSlamNode()
@@ -50,6 +51,9 @@ void RgbdSlamNode::GrabRGBD(const ImageMsg::SharedPtr msgRGB, const ImageMsg::Sh
         return;
     }
 
+    // Held until the map has been read for visualization; /orbslam3/save_map
+    // takes it too.
+    std::lock_guard<std::mutex> lock(m_mapSaver->TrackMutex());
     m_SLAM->TrackRGBD(cv_ptrRGB->image, cv_ptrD->image, Utility::StampToSec(msgRGB->header.stamp));
 
     // Publish the RGB frame that was just handed to SLAM, plus the current

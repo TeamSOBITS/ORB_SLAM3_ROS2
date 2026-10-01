@@ -1,0 +1,69 @@
+%YAML:1.0
+
+#--------------------------------------------------------------------------------------------
+# Camera Parameters
+#--------------------------------------------------------------------------------------------
+
+Camera.type: "PinHole"
+
+Camera.fx: 476.7030836014194
+Camera.fy: 476.7030836014194
+Camera.cx: 400.5
+Camera.cy: 400.5
+
+Camera.k1: 0.0
+Camera.k2: 0.0
+Camera.p1: 0.0
+Camera.p2: 0.0
+
+Camera.width: 800
+Camera.height: 800
+
+Camera.fps: 25.0
+
+# Stereo baseline × fx
+Camera.bf: 23.83515418007097
+
+# RGB image
+Camera.RGB: 1
+
+#--------------------------------------------------------------------------------------------
+# Stereo Parameters
+#--------------------------------------------------------------------------------------------
+
+ThDepth: 40.0
+
+#--------------------------------------------------------------------------------------------
+# ORB Parameters
+#--------------------------------------------------------------------------------------------
+
+ORBextractor.nFeatures: 1500
+
+ORBextractor.scaleFactor: 1.2
+
+ORBextractor.nLevels: 8
+
+ORBextractor.iniThFAST: 15
+
+ORBextractor.minThFAST: 5
+
+#--------------------------------------------------------------------------------------------
+# Viewer Parameters
+#--------------------------------------------------------------------------------------------
+
+Viewer.KeyFrameSize: 0.05
+Viewer.KeyFrameLineWidth: 1
+Viewer.GraphLineWidth: 0.9
+Viewer.PointSize: 2
+Viewer.CameraSize: 0.08
+Viewer.CameraLineWidth: 3
+
+Viewer.ViewpointX: 0
+Viewer.ViewpointY: -0.7
+Viewer.ViewpointZ: -1.8
+Viewer.ViewpointF: 500
+
+#--------------------------------------------------------------------------------------------
+# Map saved by /orbslam3/save_map from /home/rg-asus-01/colcon_ws/install/orbslam3/share/orbslam3/config/stereo.yaml
+#--------------------------------------------------------------------------------------------
+System.LoadAtlasFromFile: "/home/rg-asus-01/colcon_ws/src/ORB_SLAM3_ROS2/map/map_20260930_183000"

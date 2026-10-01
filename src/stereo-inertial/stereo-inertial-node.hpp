@@ -23,6 +23,7 @@
 
 #include "utility.hpp"
 #include "orbslam3-visualization.hpp"
+#include "orbslam3-map-saver.hpp"
 
 using ImuMsg = sensor_msgs::msg::Imu;
 using ImageMsg = sensor_msgs::msg::Image;
@@ -69,6 +70,8 @@ private:
     cv::Ptr<cv::CLAHE> clahe_ = cv::createCLAHE(3.0, cv::Size(8, 8));
 
     std::shared_ptr<orbslam3_ros2::Visualization> visualization_;
+
+    std::shared_ptr<orbslam3_ros2::MapSaver> mapSaver_;
 };
 
 #endif

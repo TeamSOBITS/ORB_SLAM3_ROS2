@@ -26,6 +26,7 @@ find_package(message_filters REQUIRED)
 find_package(Sophus REQUIRED)
 find_package(Pangolin REQUIRED)
 find_package(OpenCV REQUIRED)
+find_package(rosidl_default_generators REQUIRED)
 # find_package(ORB_SLAM3 REQUIRED)
 
 set(ORB_SLAM3_ROOT_DIR "/home/rg-asus-01/ORB_SLAM3")
@@ -48,6 +49,15 @@ link_directories(
 )
 
 # --------------------------------------------------------------------------
+# orbslam3/srv/SaveMap, served by every SLAM executable on /orbslam3/save_map
+# and called by scripts/map_saver_gui.py.
+# --------------------------------------------------------------------------
+rosidl_generate_interfaces(${PROJECT_NAME}
+  "srv/SaveMap.srv"
+)
+rosidl_get_typesupport_target(cpp_typesupport_target ${PROJECT_NAME} rosidl_typesupport_cpp)
+
+# --------------------------------------------------------------------------
 # Shared RViz2 visualization helper (map_points PointCloud2 + current_frame
 # Image), used by all four SLAM executables. Requires System::GetAllMapPoints()
 # — see ORB_SLAM3_core_patch/add-GetAllMapPoints.patch.
@@ -68,6 +78,25 @@ target_link_libraries(orbslam3_visualization
   ${OpenCV_LIBS}
 )
 
+# --------------------------------------------------------------------------
+# Shared map saving (/orbslam3/save_map service), used by all four SLAM
+# executables. Requires System::SaveMap() in the ORB-SLAM3 core.
+# --------------------------------------------------------------------------
+add_library(orbslam3_map_saver STATIC
+  src/orbslam3-map-saver.cpp
+)
+target_compile_features(orbslam3_map_saver PRIVATE cxx_std_17)
+ament_target_dependencies(orbslam3_map_saver
+  rclcpp
+  cv_bridge
+  Pangolin
+)
+target_link_libraries(orbslam3_map_saver
+  ${ORB_SLAM3_LIBRARY}
+  ${OpenCV_LIBS}
+  "${cpp_typesupport_target}"
+)
+
 add_executable(mono
   src/monocular/mono.cpp
   src/monocular/monocular-slam-node.cpp
@@ -81,6 +110,7 @@ ament_target_dependencies(
 )
 target_link_libraries(mono
   orbslam3_visualization
+  orbslam3_map_saver
   ${ORB_SLAM3_LIBRARY}
   ${OpenCV_LIBS}
 )
@@ -99,6 +129,7 @@ ament_target_dependencies(
 )
 target_link_libraries(rgbd
   orbslam3_visualization
+  orbslam3_map_saver
   ${ORB_SLAM3_LIBRARY}
   ${OpenCV_LIBS}
 )
@@ -119,6 +150,7 @@ ament_target_dependencies(
 )
 target_link_libraries(stereo
   orbslam3_visualization
+  orbslam3_map_saver
   ${ORB_SLAM3_LIBRARY}
   ${OpenCV_LIBS}
 )
@@ -137,6 +169,7 @@ ament_target_dependencies(
 )
 target_link_libraries(stereo-inertial
   orbslam3_visualization
+  orbslam3_map_saver
   ${ORB_SLAM3_LIBRARY}
   ${OpenCV_LIBS}
 )
@@ -153,6 +186,7 @@ install(TARGETS
 install(PROGRAMS
   scripts/ib2_imu_relay.py
   scripts/odom_eval.py
+  scripts/map_saver_gui.py
   DESTINATION lib/${PROJECT_NAME}
 )
 
@@ -161,5 +195,7 @@ install(PROGRAMS
 install(DIRECTORY launch rviz config
   DESTINATION share/${PROJECT_NAME}/
 )
+
+ament_export_dependencies(rosidl_default_runtime)
 
 ament_package()

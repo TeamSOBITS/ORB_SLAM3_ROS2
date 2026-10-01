@@ -75,6 +75,8 @@ StereoInertialNode::StereoInertialNode(ORB_SLAM3::System *SLAM, const string &st
     syncApproximate_->registerCallback(&StereoInertialNode::GrabStereo, this);
 
     visualization_ = std::make_shared<orbslam3_ros2::Visualization>(this);
+    mapSaver_ = std::make_shared<orbslam3_ros2::MapSaver>(this, SLAM_, strSettingsFile);
+    orbslam3_ros2::SetupLocalizationMode(this, SLAM_);
 
     syncThread_ = new std::thread(&StereoInertialNode::SyncWithImu, this);
 }
@@ -213,6 +215,10 @@ void StereoInertialNode::SyncWithImu()
             if (!imLeftColor.empty())
                 cv::remap(imLeftColor, imLeftColor, M1l_, M2l_, cv::INTER_LINEAR);
         }
+
+        // Held until the map has been read for visualization; /orbslam3/save_map
+        // takes it too, so tracking waits here while a map is being saved.
+        std::lock_guard<std::mutex> lockTrack(mapSaver_->TrackMutex());
 
         Sophus::SE3f Tcw = SLAM_->TrackStereo(imLeft, imRight, tImLeft, vImuMeas);
 

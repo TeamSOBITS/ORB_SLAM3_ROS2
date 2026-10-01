@@ -22,11 +22,12 @@
 
 #include "utility.hpp"
 #include "orbslam3-visualization.hpp"
+#include "orbslam3-map-saver.hpp"
 
 class RgbdSlamNode : public rclcpp::Node
 {
 public:
-    RgbdSlamNode(ORB_SLAM3::System* pSLAM);
+    RgbdSlamNode(ORB_SLAM3::System* pSLAM, const std::string &strSettingsFile);
 
     ~RgbdSlamNode();
 
@@ -47,6 +48,8 @@ private:
     std::shared_ptr<message_filters::Synchronizer<approximate_sync_policy> > syncApproximate;
 
     std::shared_ptr<orbslam3_ros2::Visualization> m_visualization;
+
+    std::shared_ptr<orbslam3_ros2::MapSaver> m_mapSaver;
 };
 
 #endif

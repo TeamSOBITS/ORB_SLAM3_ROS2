@@ -26,7 +26,7 @@ int main(int argc, char **argv)
     bool visualization = false;
     ORB_SLAM3::System SLAM(argv[1], argv[2], ORB_SLAM3::System::RGBD, visualization);
 
-    auto node = std::make_shared<RgbdSlamNode>(&SLAM);
+    auto node = std::make_shared<RgbdSlamNode>(&SLAM, argv[2]);
     std::cout << "============================ " << std::endl;
 
     rclcpp::spin(node);
