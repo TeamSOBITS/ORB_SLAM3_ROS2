@@ -1,0 +1,36 @@
+%YAML:1.0
+
+# RGB-D settings for the 200x200 Int-Ball2 stereo-depth grid.
+# /stereo/left_rgb_200: rgb8; /stereo/depth: 32FC1 in metres.
+Camera.type: "PinHole"
+Camera.fx: 119.17577090035485
+Camera.fy: 119.17577090035485
+Camera.cx: 99.75
+Camera.cy: 99.75
+Camera.k1: 0.0
+Camera.k2: 0.0
+Camera.p1: 0.0
+Camera.p2: 0.0
+Camera.width: 200
+Camera.height: 200
+Camera.fps: 25.0
+Camera.RGB: 1
+Camera.imageScale: 1.0
+ThDepth: 40.0
+Camera.bf: 40.0
+DepthMapFactor: 1.0
+ORBextractor.nFeatures: 1250
+ORBextractor.scaleFactor: 1.2
+ORBextractor.nLevels: 8
+ORBextractor.iniThFAST: 20
+ORBextractor.minThFAST: 7
+Viewer.KeyFrameSize: 0.05
+Viewer.KeyFrameLineWidth: 1
+Viewer.GraphLineWidth: 0.9
+Viewer.PointSize: 2
+Viewer.CameraSize: 0.08
+Viewer.CameraLineWidth: 3
+Viewer.ViewpointX: 0
+Viewer.ViewpointY: -0.7
+Viewer.ViewpointZ: -3.5
+Viewer.ViewpointF: 500

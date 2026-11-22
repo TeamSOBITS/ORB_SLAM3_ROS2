@@ -1,0 +1,7 @@
+method,motion,mae_position_mm,mae_attitude_deg,rmse_position_mm,rmse_attitude_deg,valid_samples,status
+ORB-SLAM3 Stereo,Y translation (A <-> B),0.9960102332310813,0.037583917879702944,1.1636496429666574,0.040999592035621805,3188,OK
+ORB-SLAM3 Stereo,X translation (A <-> C),30.95353123211333,0.13555331506671425,43.6300228918281,0.18055728831513793,351,OK
+ORB-SLAM3 Stereo,Z translation (A <-> D),39.503962409043204,0.04754381062193416,48.72881963079184,0.05458367990873587,147,OK
+ORB-SLAM3 Stereo,Roll rotation (+phi),0.8114903951251585,0.03151691868435033,0.8363745712378589,0.03266356319033944,22,OK
+ORB-SLAM3 Stereo,Yaw rotation (+psi),,,,,,N/A: truth data gap
+ORB-SLAM3 Stereo,Pitch rotation (+theta),,,,,,N/A: truth data gap

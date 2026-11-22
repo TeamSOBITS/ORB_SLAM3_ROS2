@@ -3,6 +3,7 @@
 
 #include <Eigen/Core>
 #include <Eigen/Geometry>
+#include <string>
 
 #include "rclcpp/rclcpp.hpp"
 
@@ -101,6 +102,9 @@ private:
     std::shared_ptr<orbslam3_ros2::Visualization> m_visualization;
 
     std::shared_ptr<orbslam3_ros2::MapSaver> m_mapSaver;
+
+    std::string map_frame_id_;
+    std::string camera_frame_id_;
 };
 
 #endif

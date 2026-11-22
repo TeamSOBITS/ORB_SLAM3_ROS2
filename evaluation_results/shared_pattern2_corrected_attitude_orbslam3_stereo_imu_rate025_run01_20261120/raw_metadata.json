@@ -1,0 +1,21 @@
+{
+  "format": "raw_localization_csv_v1",
+  "method": "orbslam3_stereo_imu",
+  "scenario": "pattern2_corrected_attitude_rate025",
+  "path_topic": "/orbslam3/path",
+  "tf_topic": "/tf",
+  "truth_parent_frame": "iss_body",
+  "truth_child_frame": "body",
+  "start_stamp_ns": 363793000000,
+  "end_stamp_ns": 495196000000,
+  "path_message_count": 3356,
+  "raw_pose_count": 3356,
+  "truth_tf_count": 10273,
+  "path_reset_count": 0,
+  "event_count": 10,
+  "tracking_state_count": 0,
+  "diagnostic_count": 3364,
+  "tf_storage": "all_transforms_unfiltered",
+  "values_are_unaligned": true,
+  "errors_computed_during_recording": false
+}

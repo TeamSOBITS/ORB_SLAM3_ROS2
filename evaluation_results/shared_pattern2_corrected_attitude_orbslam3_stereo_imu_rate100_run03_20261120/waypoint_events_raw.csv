@@ -1,0 +1,13 @@
+receive_stamp_ns,data
+392678000000,waypoint:ARRIVAL:jaxa_A:success
+402466000000,waypoint:START:jaxa_B
+425275000000,waypoint:ARRIVAL:jaxa_B:success
+1795149385558746102,waypoint:START:jaxa_A
+1795149414683759497,waypoint:ARRIVAL:jaxa_A:success
+459721000000,waypoint:START:jaxa_C
+469144000000,waypoint:ARRIVAL:jaxa_C:success
+476651000000,waypoint:START:jaxa_A
+485617000000,waypoint:ARRIVAL:jaxa_A:success
+491219000000,waypoint:START:jaxa_D
+500284000000,waypoint:ARRIVAL:jaxa_D:success
+505662000000,waypoint:START:jaxa_A

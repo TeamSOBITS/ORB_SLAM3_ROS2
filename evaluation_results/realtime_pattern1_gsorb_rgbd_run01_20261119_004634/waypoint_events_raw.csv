@@ -1,0 +1,4 @@
+receive_stamp_ns,data
+284516000000,waypoint:ARRIVAL:near_dock:success
+338700000000,waypoint:ARRIVAL:nav_entry:success
+388064000000,waypoint:ARRIVAL:inspection_entry_3:success

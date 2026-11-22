@@ -1,0 +1,30 @@
+/orbslam3
+  Subscribers:
+    /camera_left/image_raw: sensor_msgs/msg/Image
+    /camera_right/image_raw: sensor_msgs/msg/Image
+    /clock: rosgraph_msgs/msg/Clock
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+  Publishers:
+    /orbslam3/current_frame: sensor_msgs/msg/Image
+    /orbslam3/map_points: sensor_msgs/msg/PointCloud2
+    /orbslam3/odom: nav_msgs/msg/Odometry
+    /orbslam3/path: nav_msgs/msg/Path
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /rosout: rcl_interfaces/msg/Log
+    /stereo_slam/odom: nav_msgs/msg/Odometry
+    /stereo_slam/path: nav_msgs/msg/Path
+    /stereo_slam/points: sensor_msgs/msg/PointCloud2
+  Service Servers:
+    /orbslam3/describe_parameters: rcl_interfaces/srv/DescribeParameters
+    /orbslam3/get_parameter_types: rcl_interfaces/srv/GetParameterTypes
+    /orbslam3/get_parameters: rcl_interfaces/srv/GetParameters
+    /orbslam3/list_parameters: rcl_interfaces/srv/ListParameters
+    /orbslam3/save_map: orbslam3/srv/SaveMap
+    /orbslam3/set_parameters: rcl_interfaces/srv/SetParameters
+    /orbslam3/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically
+  Service Clients:
+
+  Action Servers:
+
+  Action Clients:
+

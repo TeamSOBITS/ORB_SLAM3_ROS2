@@ -1,0 +1,171 @@
+[INFO] [launch]: All log files can be found below /home/rg-asus-01/.ros/log/2026-11-19-16-23-33-828086-rg-asus-01-778297
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [stereo-1]: process started with pid [778338]
+[stereo-1] 
+[stereo-1] ORB-SLAM3 Copyright (C) 2017-2020 Carlos Campos, Richard Elvira, Juan J. Gómez, José M.M. Montiel and Juan D. Tardós, University of Zaragoza.
+[stereo-1] ORB-SLAM2 Copyright (C) 2014-2016 Raúl Mur-Artal, José M.M. Montiel and Juan D. Tardós, University of Zaragoza.
+[stereo-1] This program comes with ABSOLUTELY NO WARRANTY;
+[stereo-1] This is free software, and you are welcome to redistribute it
+[stereo-1] under certain conditions. See LICENSE.txt.
+[stereo-1] 
+[stereo-1] Input sensor was set to: Stereo
+[stereo-1] 
+[stereo-1] Loading ORB Vocabulary. This could take a while...
+[stereo-1] Vocabulary loaded!
+[stereo-1] 
+[stereo-1] Initialization of Atlas from scratch 
+[stereo-1] Creation of new map with id: 0
+[stereo-1] Creation of new map with last KF id: 0
+[stereo-1] Seq. Name: 
+[stereo-1] 
+[stereo-1] Camera Parameters: 
+[stereo-1] - Camera: Pinhole
+[stereo-1] - Image scale: 1
+[stereo-1] - fx: 476.703
+[stereo-1] - fy: 476.703
+[stereo-1] - cx: 400.5
+[stereo-1] - cy: 400.5
+[stereo-1] - k1: 0
+[stereo-1] - k2: 0
+[stereo-1] - p1: 0
+[stereo-1] - p2: 0
+[stereo-1] - fps: 25
+[stereo-1] - color order: RGB (ignored if grayscale)
+[stereo-1] 
+[stereo-1] Depth Threshold (Close/Far Points): 2
+[stereo-1] 
+[stereo-1] ORB Extractor Parameters: 
+[stereo-1] - Number of Features: 1500
+[stereo-1] - Scale Levels: 8
+[stereo-1] - Scale Factor: 1.2
+[stereo-1] - Initial Fast Threshold: 15
+[stereo-1] - Minimum Fast Threshold: 5
+[stereo-1] There are 1 cameras in the atlas
+[stereo-1] Camera 0 is pinhole
+[stereo-1] ============================ 
+[stereo-1] [INFO] [1795073022.039159029] [orbslam3]: Stereo timestamp: L=316.000000000 R=316.000000000
+[stereo-1] First KF:0; Map init KF:0
+[stereo-1] New Map created with 691 points
+[stereo-1] [INFO] [1795073023.063432538] [orbslam3]: Stereo timestamp: L=316.834000000 R=316.834000000
+[stereo-1] [INFO] [1795073024.133654962] [orbslam3]: Stereo timestamp: L=317.600000000 R=317.600000000
+[stereo-1] [INFO] [1795073025.588547705] [orbslam3]: Stereo timestamp: L=318.634000000 R=318.634000000
+[stereo-1] [INFO] [1795073027.565209800] [orbslam3]: Stereo timestamp: L=320.000000000 R=320.000000000
+[stereo-1] [INFO] [1795073029.738012612] [orbslam3]: Stereo timestamp: L=321.434000000 R=321.434000000
+[stereo-1] [INFO] [1795073031.288612635] [orbslam3]: Stereo timestamp: L=322.435000000 R=322.435000000
+[stereo-1] [INFO] [1795073032.491841192] [orbslam3]: Stereo timestamp: L=323.234000000 R=323.234000000
+[stereo-1] [INFO] [1795073034.589009805] [orbslam3]: Stereo timestamp: L=324.567000000 R=324.567000000
+[stereo-1] [INFO] [1795073036.012532816] [orbslam3]: Stereo timestamp: L=325.500000000 R=325.500000000
+[stereo-1] [INFO] [1795073037.038584458] [orbslam3]: Stereo timestamp: L=326.168000000 R=326.168000000
+[stereo-1] [INFO] [1795073038.063070956] [orbslam3]: Stereo timestamp: L=326.867000000 R=326.867000000
+[stereo-1] [INFO] [1795073039.963839236] [orbslam3]: Stereo timestamp: L=328.136000000 R=328.136000000
+[stereo-1] [INFO] [1795073041.912981900] [orbslam3]: Stereo timestamp: L=329.500000000 R=329.500000000
+[stereo-1] [INFO] [1795073043.162671286] [orbslam3]: Stereo timestamp: L=330.400000000 R=330.400000000
+[stereo-1] [INFO] [1795073045.687402470] [orbslam3]: Stereo timestamp: L=332.168000000 R=332.168000000
+[stereo-1] [INFO] [1795073046.887890352] [orbslam3]: Stereo timestamp: L=332.967000000 R=332.967000000
+[stereo-1] [INFO] [1795073048.062656820] [orbslam3]: Stereo timestamp: L=333.767000000 R=333.767000000
+[stereo-1] [INFO] [1795073049.988578156] [orbslam3]: Stereo timestamp: L=335.034000000 R=335.034000000
+[stereo-1] [INFO] [1795073051.518088957] [orbslam3]: Stereo timestamp: L=336.067000000 R=336.067000000
+[stereo-1] [INFO] [1795073053.337928572] [orbslam3]: Stereo timestamp: L=337.300000000 R=337.300000000
+[stereo-1] [INFO] [1795073055.613501296] [orbslam3]: Stereo timestamp: L=338.835000000 R=338.835000000
+[stereo-1] [INFO] [1795073058.564010722] [orbslam3]: Stereo timestamp: L=340.767000000 R=340.767000000
+[stereo-1] [INFO] [1795073059.739712924] [orbslam3]: Stereo timestamp: L=341.500000000 R=341.500000000
+[stereo-1] [INFO] [1795073062.038829419] [orbslam3]: Stereo timestamp: L=342.901000000 R=342.901000000
+[stereo-1] [INFO] [1795073064.338757105] [orbslam3]: Stereo timestamp: L=344.367000000 R=344.367000000
+[stereo-1] [INFO] [1795073065.466768733] [orbslam3]: Stereo timestamp: L=345.100000000 R=345.100000000
+[stereo-1] [INFO] [1795073066.837794759] [orbslam3]: Stereo timestamp: L=345.967000000 R=345.967000000
+[stereo-1] [INFO] [1795073068.837790472] [orbslam3]: Stereo timestamp: L=347.167000000 R=347.167000000
+[stereo-1] [INFO] [1795073071.814835176] [orbslam3]: Stereo timestamp: L=348.968000000 R=348.968000000
+[stereo-1] [INFO] [1795073073.012410158] [orbslam3]: Stereo timestamp: L=349.700000000 R=349.700000000
+[stereo-1] [INFO] [1795073074.190412261] [orbslam3]: Stereo timestamp: L=350.435000000 R=350.435000000
+[stereo-1] [INFO] [1795073076.615542339] [orbslam3]: Stereo timestamp: L=351.967000000 R=351.967000000
+[stereo-1] [INFO] [1795073078.389431382] [orbslam3]: Stereo timestamp: L=353.034000000 R=353.034000000
+[stereo-1] [INFO] [1795073079.788677272] [orbslam3]: Stereo timestamp: L=353.967000000 R=353.967000000
+[stereo-1] [INFO] [1795073081.114066272] [orbslam3]: Stereo timestamp: L=354.801000000 R=354.801000000
+[stereo-1] [INFO] [1795073082.137443573] [orbslam3]: Stereo timestamp: L=355.467000000 R=355.467000000
+[stereo-1] [INFO] [1795073083.417195548] [orbslam3]: Stereo timestamp: L=356.434000000 R=356.434000000
+[stereo-1] [INFO] [1795073084.537487219] [orbslam3]: Stereo timestamp: L=357.267000000 R=357.267000000
+[stereo-1] [INFO] [1795073088.787552162] [orbslam3]: Stereo timestamp: L=360.567000000 R=360.567000000
+[stereo-1] [INFO] [1795073090.939792767] [orbslam3]: Stereo timestamp: L=362.200000000 R=362.200000000
+[stereo-1] [INFO] [1795073092.890660323] [orbslam3]: Stereo timestamp: L=363.734000000 R=363.734000000
+[stereo-1] [INFO] [1795073094.413086687] [orbslam3]: Stereo timestamp: L=364.900000000 R=364.900000000
+[stereo-1] [INFO] [1795073095.663071377] [orbslam3]: Stereo timestamp: L=365.834000000 R=365.834000000
+[stereo-1] [INFO] [1795073096.937951451] [orbslam3]: Stereo timestamp: L=366.767000000 R=366.767000000
+[stereo-1] [INFO] [1795073098.613204528] [orbslam3]: Stereo timestamp: L=367.934000000 R=367.934000000
+[stereo-1] [INFO] [1795073099.963283978] [orbslam3]: Stereo timestamp: L=368.835000000 R=368.835000000
+[stereo-1] [INFO] [1795073101.062553583] [orbslam3]: Stereo timestamp: L=369.534000000 R=369.534000000
+[stereo-1] [INFO] [1795073102.164866371] [orbslam3]: Stereo timestamp: L=370.234000000 R=370.234000000
+[stereo-1] [INFO] [1795073104.491312623] [orbslam3]: Stereo timestamp: L=371.900000000 R=371.900000000
+[stereo-1] [INFO] [1795073105.512492556] [orbslam3]: Stereo timestamp: L=372.667000000 R=372.667000000
+[stereo-1] [INFO] [1795073106.762794846] [orbslam3]: Stereo timestamp: L=373.667000000 R=373.667000000
+[stereo-1] [INFO] [1795073108.138319552] [orbslam3]: Stereo timestamp: L=374.734000000 R=374.734000000
+[stereo-1] [INFO] [1795073109.191859871] [orbslam3]: Stereo timestamp: L=375.535000000 R=375.535000000
+[stereo-1] [INFO] [1795073110.615243288] [orbslam3]: Stereo timestamp: L=376.667000000 R=376.667000000
+[stereo-1] [INFO] [1795073112.412890695] [orbslam3]: Stereo timestamp: L=378.002000000 R=378.002000000
+[stereo-1] [INFO] [1795073113.412343000] [orbslam3]: Stereo timestamp: L=378.835000000 R=378.835000000
+[stereo-1] [INFO] [1795073115.062550288] [orbslam3]: Stereo timestamp: L=380.001000000 R=380.001000000
+[stereo-1] [INFO] [1795073116.812453198] [orbslam3]: Stereo timestamp: L=381.434000000 R=381.434000000
+[stereo-1] [INFO] [1795073118.165580883] [orbslam3]: Stereo timestamp: L=382.500000000 R=382.500000000
+[stereo-1] [INFO] [1795073121.837485776] [orbslam3]: Stereo timestamp: L=385.501000000 R=385.501000000
+[stereo-1] [INFO] [1795073123.562300217] [orbslam3]: Stereo timestamp: L=386.867000000 R=386.867000000
+[stereo-1] [INFO] [1795073125.314898491] [orbslam3]: Stereo timestamp: L=388.234000000 R=388.234000000
+[stereo-1] [INFO] [1795073127.117786666] [orbslam3]: Stereo timestamp: L=389.700000000 R=389.700000000
+[stereo-1] [INFO] [1795073128.363607555] [orbslam3]: Stereo timestamp: L=390.667000000 R=390.667000000
+[stereo-1] [INFO] [1795073129.713499101] [orbslam3]: Stereo timestamp: L=391.668000000 R=391.668000000
+[stereo-1] [INFO] [1795073131.589964287] [orbslam3]: Stereo timestamp: L=393.100000000 R=393.100000000
+[stereo-1] [INFO] [1795073133.590642665] [orbslam3]: Stereo timestamp: L=394.634000000 R=394.634000000
+[stereo-1] [INFO] [1795073134.612337011] [orbslam3]: Stereo timestamp: L=395.400000000 R=395.400000000
+[stereo-1] [INFO] [1795073135.862392902] [orbslam3]: Stereo timestamp: L=396.334000000 R=396.334000000
+[stereo-1] [INFO] [1795073137.388873311] [orbslam3]: Stereo timestamp: L=397.435000000 R=397.435000000
+[stereo-1] [INFO] [1795073139.014050378] [orbslam3]: Stereo timestamp: L=398.568000000 R=398.568000000
+[stereo-1] [INFO] [1795073140.089845081] [orbslam3]: Stereo timestamp: L=399.234000000 R=399.234000000
+[stereo-1] [INFO] [1795073141.690358656] [orbslam3]: Stereo timestamp: L=400.235000000 R=400.235000000
+[stereo-1] [INFO] [1795073142.824411032] [orbslam3]: Stereo timestamp: L=400.968000000 R=400.968000000
+[stereo-1] [INFO] [1795073144.567150678] [orbslam3]: Stereo timestamp: L=402.067000000 R=402.067000000
+[stereo-1] [INFO] [1795073145.993387287] [orbslam3]: Stereo timestamp: L=403.000000000 R=403.000000000
+[stereo-1] [INFO] [1795073147.966810071] [orbslam3]: Stereo timestamp: L=404.234000000 R=404.234000000
+[stereo-1] [INFO] [1795073149.413309338] [orbslam3]: Stereo timestamp: L=405.200000000 R=405.200000000
+[stereo-1] [INFO] [1795073150.540727432] [orbslam3]: Stereo timestamp: L=405.934000000 R=405.934000000
+[stereo-1] [INFO] [1795073151.566336550] [orbslam3]: Stereo timestamp: L=406.534000000 R=406.534000000
+[stereo-1] [INFO] [1795073152.614636852] [orbslam3]: Stereo timestamp: L=407.200000000 R=407.200000000
+[stereo-1] [INFO] [1795073154.188492355] [orbslam3]: Stereo timestamp: L=408.169000000 R=408.169000000
+[stereo-1] [INFO] [1795073155.587809119] [orbslam3]: Stereo timestamp: L=409.100000000 R=409.100000000
+[stereo-1] [INFO] [1795073157.018963860] [orbslam3]: Stereo timestamp: L=410.034000000 R=410.034000000
+[stereo-1] [INFO] [1795073158.412248592] [orbslam3]: Stereo timestamp: L=410.967000000 R=410.967000000
+[stereo-1] [INFO] [1795073159.791585518] [orbslam3]: Stereo timestamp: L=411.869000000 R=411.869000000
+[stereo-1] [INFO] [1795073161.262306018] [orbslam3]: Stereo timestamp: L=412.868000000 R=412.868000000
+[stereo-1] [INFO] [1795073162.463092883] [orbslam3]: Stereo timestamp: L=413.634000000 R=413.634000000
+[stereo-1] [INFO] [1795073164.515785254] [orbslam3]: Stereo timestamp: L=415.000000000 R=415.000000000
+[stereo-1] [INFO] [1795073165.813633802] [orbslam3]: Stereo timestamp: L=415.869000000 R=415.869000000
+[stereo-1] [INFO] [1795073166.942333640] [orbslam3]: Stereo timestamp: L=416.635000000 R=416.635000000
+[stereo-1] [INFO] [1795073168.165650926] [orbslam3]: Stereo timestamp: L=417.468000000 R=417.468000000
+[stereo-1] [INFO] [1795073169.212825968] [orbslam3]: Stereo timestamp: L=418.267000000 R=418.267000000
+[stereo-1] [INFO] [1795073170.565247079] [orbslam3]: Stereo timestamp: L=419.300000000 R=419.300000000
+[stereo-1] [INFO] [1795073171.862447180] [orbslam3]: Stereo timestamp: L=420.334000000 R=420.334000000
+[stereo-1] [INFO] [1795073172.887402030] [orbslam3]: Stereo timestamp: L=421.100000000 R=421.100000000
+[stereo-1] [INFO] [1795073175.887991124] [orbslam3]: Stereo timestamp: L=423.401000000 R=423.401000000
+[stereo-1] [INFO] [1795073177.762443598] [orbslam3]: Stereo timestamp: L=424.867000000 R=424.867000000
+[stereo-1] [INFO] [1795073178.989418962] [orbslam3]: Stereo timestamp: L=425.834000000 R=425.834000000
+[stereo-1] [INFO] [1795073182.688044376] [orbslam3]: Stereo timestamp: L=428.769000000 R=428.769000000
+[stereo-1] [INFO] [1795073184.137921474] [orbslam3]: Stereo timestamp: L=429.900000000 R=429.900000000
+[stereo-1] [INFO] [1795073185.791321548] [orbslam3]: Stereo timestamp: L=431.200000000 R=431.200000000
+[stereo-1] [INFO] [1795073187.516410581] [orbslam3]: Stereo timestamp: L=432.501000000 R=432.501000000
+[stereo-1] [INFO] [1795073188.562401584] [orbslam3]: Stereo timestamp: L=433.367000000 R=433.367000000
+[stereo-1] [INFO] [1795073189.916199450] [orbslam3]: Stereo timestamp: L=434.501000000 R=434.501000000
+[stereo-1] [INFO] [1795073191.288451126] [orbslam3]: Stereo timestamp: L=435.668000000 R=435.668000000
+[stereo-1] [INFO] [1795073192.864456032] [orbslam3]: Stereo timestamp: L=436.967000000 R=436.967000000
+[stereo-1] [INFO] [1795073194.589873241] [orbslam3]: Stereo timestamp: L=438.334000000 R=438.334000000
+[stereo-1] [INFO] [1795073195.637472946] [orbslam3]: Stereo timestamp: L=439.135000000 R=439.135000000
+[stereo-1] [INFO] [1795073197.190237297] [orbslam3]: Stereo timestamp: L=440.367000000 R=440.367000000
+[stereo-1] [INFO] [1795073199.562683315] [orbslam3]: Stereo timestamp: L=442.300000000 R=442.300000000
+[stereo-1] [INFO] [1795073200.667925177] [orbslam3]: Stereo timestamp: L=443.200000000 R=443.200000000
+[stereo-1] [INFO] [1795073203.314130360] [orbslam3]: Stereo timestamp: L=445.334000000 R=445.334000000
+[stereo-1] [INFO] [1795073204.339837914] [orbslam3]: Stereo timestamp: L=446.136000000 R=446.136000000
+[stereo-1] [INFO] [1795073205.689449836] [orbslam3]: Stereo timestamp: L=447.167000000 R=447.167000000
+[stereo-1] [INFO] [1795073208.413793283] [orbslam3]: Stereo timestamp: L=449.335000000 R=449.335000000
+[stereo-1] [INFO] [1795073209.562712732] [orbslam3]: Stereo timestamp: L=450.234000000 R=450.234000000
+[stereo-1] [INFO] [1795073210.588188881] [orbslam3]: Stereo timestamp: L=451.035000000 R=451.035000000
+[stereo-1] [INFO] [1795073653.782566362] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[stereo-1] Shutdown
+[stereo-1] 
+[stereo-1] Saving keyframe trajectory to KeyFrameTrajectory.txt ...
+[INFO] [stereo-1]: process has finished cleanly [pid 778338]

@@ -5,7 +5,6 @@ Panels:
     Property Tree Widget:
       Expanded:
         - /Global Options1
-        - /Odometry1/Topic1
         - /CurrentFrame1/Topic1
         - /TF1/Frames1
       Splitter Ratio: 0.5
@@ -37,6 +36,32 @@ Visualization Manager:
       Reference Frame: <Fixed Frame>
       Value: false
     - Alpha: 1
+      Class: rviz_default_plugins/RobotModel
+      Collision Enabled: false
+      Description File: ""
+      Description Source: Topic
+      Description Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /robot_description
+      Enabled: false
+      Links:
+        All Links Enabled: true
+        Expand Joint Details: false
+        Expand Link Details: false
+        Expand Tree: false
+        Link Tree Style: Links in Alphabetic Order
+      Mass Properties:
+        Inertia: false
+        Mass: false
+      Name: ISSModel
+      TF Prefix: ""
+      Update Interval: 0
+      Value: false
+      Visual Enabled: true
+    - Alpha: 1
       Autocompute Intensity Bounds: true
       Autocompute Value Bounds:
         Max Value: 6.7579240798950195
@@ -59,7 +84,7 @@ Visualization Manager:
       Selectable: true
       Size (Pixels): 3
       Size (m): 0.009999999776482582
-      Style: Flat Squares
+      Style: Points
       Topic:
         Depth: 5
         Durability Policy: Volatile
@@ -98,6 +123,62 @@ Visualization Manager:
         Reliability Policy: Best Effort
         Value: /orbslam3/path
       Value: true
+    - Alpha: 1
+      Buffer Length: 1
+      Class: rviz_default_plugins/Path
+      Color: 255; 80; 80
+      Enabled: true
+      Head Diameter: 0.20000000298023224
+      Head Length: 0.15000000596046448
+      Length: 0.20000000298023224
+      Line Style: Lines
+      Line Width: 0.03999999910593033
+      Name: GroundTruthBodyPath
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Pose Color: 255; 80; 80
+      Pose Style: None
+      Radius: 0.029999999329447746
+      Shaft Diameter: 0.07999999821186066
+      Shaft Length: 0.15000000596046448
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /orbslam3/ground_truth_path
+      Value: true
+    - Alpha: 1
+      Buffer Length: 1
+      Class: rviz_default_plugins/Path
+      Color: 70; 220; 255
+      Enabled: true
+      Head Diameter: 0.20000000298023224
+      Head Length: 0.15000000596046448
+      Length: 0.20000000298023224
+      Line Style: Lines
+      Line Width: 0.03999999910593033
+      Name: AlignedEstimatedBodyPath
+      Offset:
+        X: 0
+        Y: 0
+        Z: 0
+      Pose Color: 70; 220; 255
+      Pose Style: None
+      Radius: 0.029999999329447746
+      Shaft Diameter: 0.07999999821186066
+      Shaft Length: 0.15000000596046448
+      Topic:
+        Depth: 5
+        Durability Policy: Volatile
+        Filter size: 10
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+        Value: /orbslam3/aligned_body_path
+      Value: true
     - Angle Tolerance: 0.10000000149011612
       Class: rviz_default_plugins/Odometry
       Covariance:
@@ -117,7 +198,7 @@ Visualization Manager:
         Value: false
       Enabled: true
       Keep: 1
-      Name: Odometry
+      Name: IB2SlamOdometry
       Position Tolerance: 0.10000000149011612
       Shape:
         Alpha: 1
@@ -135,7 +216,7 @@ Visualization Manager:
         Filter size: 10
         History Policy: Keep Last
         Reliability Policy: Best Effort
-        Value: /orbslam3/odom
+        Value: /ib2/odom
       Value: true
     - Class: rviz_default_plugins/Image
       Enabled: true
@@ -148,7 +229,7 @@ Visualization Manager:
         Depth: 5
         Durability Policy: Volatile
         History Policy: Keep Last
-        Reliability Policy: Best Effort
+        Reliability Policy: Reliable
         Value: /orbslam3/current_frame
       Value: true
     - Class: rviz_default_plugins/TF
@@ -156,37 +237,195 @@ Visualization Manager:
       Frame Timeout: 15
       Frames:
         All Enabled: false
+        above_dock:
+          Value: true
+        above_dock_2:
+          Value: true
+        above_dock_3:
+          Value: true
+        airlock_sobits:
+          Value: true
         base:
           Value: false
         body:
-          Value: false
+          Value: true
         cameraF_link:
           Value: false
         cameraL_link:
           Value: false
         cameraR_link:
           Value: false
+        capture_point_1:
+          Value: true
+        capture_point_1_2:
+          Value: true
+        capture_point_1_3:
+          Value: true
+        capture_point_1_4:
+          Value: true
+        capture_point_1_5:
+          Value: true
+        capture_point_1_5_left:
+          Value: true
+        capture_point_1_5_right:
+          Value: true
+        capture_point_1_6:
+          Value: true
+        capture_point_1_7:
+          Value: true
+        capture_point_1_8:
+          Value: true
+        capture_point_2:
+          Value: true
+        capture_point_3:
+          Value: true
+        capture_point_8:
+          Value: true
         custom_object_01_body:
           Value: false
         dock_body:
-          Value: false
+          Value: true
+        equipment_sobits:
+          Value: true
         imu_link:
-          Value: false
+          Value: true
+        initial_point:
+          Value: true
+        inspection_entry_1:
+          Value: true
+        inspection_entry_2:
+          Value: true
+        inspection_entry_3:
+          Value: true
         iss_body:
-          Value: false
+          Value: true
+        jaxa_A:
+          Value: true
+        jaxa_A_roll30:
+          Value: true
+        jaxa_A_yaw30:
+          Value: true
+        jaxa_B:
+          Value: true
+        jaxa_C:
+          Value: true
+        jaxa_D:
+          Value: true
+        jaxa_E:
+          Value: true
+        jaxa_E_pitch30:
+          Value: true
+        jaxa_paper_goal:
+          Value: true
+        jaxa_paper_start:
+          Value: true
+        nav_entry:
+          Value: true
+        near_dock:
+          Value: true
+        window_sobits:
+          Value: true
+        window_sobits_approach:
+          Value: true
       Marker Scale: 1
       Name: TF
-      Show Arrows: true
+      Show Arrows: false
       Show Axes: true
       Show Names: true
       Tree:
-        {}
+        base:
+          body:
+            cameraF_link:
+              {}
+            cameraL_link:
+              {}
+            cameraR_link:
+              {}
+            imu_link:
+              {}
+          custom_object_01_body:
+            {}
+          iss_body:
+            above_dock:
+              {}
+            above_dock_2:
+              {}
+            above_dock_3:
+              {}
+            airlock_sobits:
+              {}
+            capture_point_1:
+              {}
+            capture_point_1_2:
+              {}
+            capture_point_1_3:
+              {}
+            capture_point_1_4:
+              {}
+            capture_point_1_5:
+              {}
+            capture_point_1_5_left:
+              {}
+            capture_point_1_5_right:
+              {}
+            capture_point_1_6:
+              {}
+            capture_point_1_7:
+              {}
+            capture_point_1_8:
+              {}
+            capture_point_2:
+              {}
+            capture_point_3:
+              {}
+            capture_point_8:
+              {}
+            dock_body:
+              {}
+            equipment_sobits:
+              {}
+            initial_point:
+              {}
+            inspection_entry_1:
+              {}
+            inspection_entry_2:
+              {}
+            inspection_entry_3:
+              {}
+            jaxa_A:
+              {}
+            jaxa_A_roll30:
+              {}
+            jaxa_A_yaw30:
+              {}
+            jaxa_B:
+              {}
+            jaxa_C:
+              {}
+            jaxa_D:
+              {}
+            jaxa_E:
+              {}
+            jaxa_E_pitch30:
+              {}
+            jaxa_paper_goal:
+              {}
+            jaxa_paper_start:
+              {}
+            nav_entry:
+              {}
+            near_dock:
+              {}
+            window_sobits:
+              {}
+            window_sobits_approach:
+              {}
       Update Interval: 0
       Value: true
   Enabled: true
   Global Options:
     Background Color: 48; 48; 48
-    Fixed Frame: map
+    Fixed Frame: iss_body
     Frame Rate: 30
   Name: root
   Tools:
@@ -201,25 +440,25 @@ Visualization Manager:
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 4.33432149887085
+      Distance: 11.901312828063965
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
         Swap Stereo Eyes: false
         Value: false
       Focal Point:
-        X: 0.048734504729509354
-        Y: -0.23504327237606049
-        Z: 0.051906321197748184
+        X: 4.4466023445129395
+        Y: -3.4283647537231445
+        Z: 1.8229531049728394
       Focal Shape Fixed Size: true
       Focal Shape Size: 0.05000000074505806
       Invert Z Axis: false
       Name: Current View
       Near Clip Distance: 0.009999999776482582
-      Pitch: -0.44479674100875854
+      Pitch: 0.42520275712013245
       Target Frame: <Fixed Frame>
       Value: Orbit (rviz)
-      Yaw: 4.543150424957275
+      Yaw: 0.03499535471200943
     Saved: ~
 Window Geometry:
   CurrentFrame:

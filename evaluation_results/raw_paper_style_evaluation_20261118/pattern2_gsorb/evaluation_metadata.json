@@ -1,0 +1,17 @@
+{
+  "raw_dir": "/home/rg-asus-01/colcon_ws/src/ORB_SLAM3_ROS2/evaluation_results/raw_pattern2_gsorb_rgbd_run01_20261118_105700",
+  "method": "gsorb_rgbd",
+  "pattern": "pattern2",
+  "measurement_start_ns": 661467000000,
+  "measurement_end_ns": 990780000000,
+  "alignment_policy": "one frozen initial SE(3), no scale fit",
+  "alignment_stamp_ns": 662334000000,
+  "aligned_generation": 0,
+  "realign_after_reset": false,
+  "truth_source": "inverse(base<-iss_body) * (base<-body)",
+  "truth_used_by_slam": false,
+  "valid_pose_count": 357,
+  "invalid_pose_count": 0,
+  "path_reset_count": 0,
+  "segments_with_missing_waypoint_events": 2
+}

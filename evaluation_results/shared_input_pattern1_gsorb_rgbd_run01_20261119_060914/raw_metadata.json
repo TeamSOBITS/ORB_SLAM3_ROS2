@@ -1,0 +1,21 @@
+{
+  "format": "raw_localization_csv_v1",
+  "method": "gsorb_rgbd",
+  "scenario": "pattern1",
+  "path_topic": "/gsorb_rgbd/path",
+  "tf_topic": "/tf",
+  "truth_parent_frame": "iss_body",
+  "truth_child_frame": "body",
+  "start_stamp_ns": 0,
+  "end_stamp_ns": 451317000000,
+  "path_message_count": 393,
+  "raw_pose_count": 393,
+  "truth_tf_count": 12537,
+  "path_reset_count": 0,
+  "event_count": 3,
+  "tracking_state_count": 393,
+  "diagnostic_count": 0,
+  "tf_storage": "all_transforms_unfiltered",
+  "values_are_unaligned": true,
+  "errors_computed_during_recording": false
+}

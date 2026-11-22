@@ -1,0 +1,135 @@
+[INFO] [launch]: All log files can be found below /home/rg-asus-01/.ros/log/2026-11-19-16-17-14-575068-rg-asus-01-773938
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [stereo-1]: process started with pid [773982]
+[stereo-1] 
+[stereo-1] ORB-SLAM3 Copyright (C) 2017-2020 Carlos Campos, Richard Elvira, Juan J. Gómez, José M.M. Montiel and Juan D. Tardós, University of Zaragoza.
+[stereo-1] ORB-SLAM2 Copyright (C) 2014-2016 Raúl Mur-Artal, José M.M. Montiel and Juan D. Tardós, University of Zaragoza.
+[stereo-1] This program comes with ABSOLUTELY NO WARRANTY;
+[stereo-1] This is free software, and you are welcome to redistribute it
+[stereo-1] under certain conditions. See LICENSE.txt.
+[stereo-1] 
+[stereo-1] Input sensor was set to: Stereo
+[stereo-1] 
+[stereo-1] Loading ORB Vocabulary. This could take a while...
+[stereo-1] Vocabulary loaded!
+[stereo-1] 
+[stereo-1] Initialization of Atlas from scratch 
+[stereo-1] Creation of new map with id: 0
+[stereo-1] Creation of new map with last KF id: 0
+[stereo-1] Seq. Name: 
+[stereo-1] 
+[stereo-1] Camera Parameters: 
+[stereo-1] - Camera: Pinhole
+[stereo-1] - Image scale: 1
+[stereo-1] - fx: 476.703
+[stereo-1] - fy: 476.703
+[stereo-1] - cx: 400.5
+[stereo-1] - cy: 400.5
+[stereo-1] - k1: 0
+[stereo-1] - k2: 0
+[stereo-1] - p1: 0
+[stereo-1] - p2: 0
+[stereo-1] - fps: 25
+[stereo-1] - color order: RGB (ignored if grayscale)
+[stereo-1] 
+[stereo-1] Depth Threshold (Close/Far Points): 2
+[stereo-1] 
+[stereo-1] ORB Extractor Parameters: 
+[stereo-1] - Number of Features: 1500
+[stereo-1] - Scale Levels: 8
+[stereo-1] - Scale Factor: 1.2
+[stereo-1] - Initial Fast Threshold: 15
+[stereo-1] - Minimum Fast Threshold: 5
+[stereo-1] There are 1 cameras in the atlas
+[stereo-1] Camera 0 is pinhole
+[stereo-1] ============================ 
+[stereo-1] [INFO] [1795072645.905718635] [orbslam3]: Stereo timestamp: L=316.000000000 R=316.000000000
+[stereo-1] First KF:0; Map init KF:0
+[stereo-1] New Map created with 691 points
+[stereo-1] [INFO] [1795072645.994969168] [orbslam3]: Stereo timestamp: L=319.267000000 R=319.334000000
+[stereo-1] [INFO] [1795072646.075558174] [orbslam3]: Stereo timestamp: L=326.000000000 R=325.167000000
+[stereo-1] [INFO] [1795072646.114987364] [orbslam3]: Stereo timestamp: L=329.335000000 R=329.400000000
+[stereo-1] [INFO] [1795072646.153406299] [orbslam3]: Stereo timestamp: L=330.034000000 R=330.167000000
+[stereo-1] [INFO] [1795072646.190038422] [orbslam3]: Stereo timestamp: L=333.700000000 R=333.800000000
+[stereo-1] [INFO] [1795072646.225710575] [orbslam3]: Stereo timestamp: L=337.368000000 R=337.401000000
+[stereo-1] [INFO] [1795072646.256927470] [orbslam3]: Stereo timestamp: L=340.935000000 R=340.935000000
+[stereo-1] [INFO] [1795072646.289657133] [orbslam3]: Stereo timestamp: L=346.601000000 R=346.634000000
+[stereo-1] [INFO] [1795072646.327866495] [orbslam3]: Stereo timestamp: L=346.934000000 R=347.000000000
+[stereo-1] [INFO] [1795072646.356498642] [orbslam3]: Stereo timestamp: L=349.267000000 R=348.668000000
+[stereo-1] Fail to track local map!
+[stereo-1] [INFO] [1795072646.384431147] [orbslam3]: Stereo timestamp: L=352.202000000 R=352.067000000
+[stereo-1] Relocalized!!
+[stereo-1] [INFO] [1795072646.425613656] [orbslam3]: Stereo timestamp: L=352.534000000 R=352.334000000
+[stereo-1] [INFO] [1795072646.465176847] [orbslam3]: Stereo timestamp: L=354.367000000 R=354.235000000
+[stereo-1] [INFO] [1795072646.496989941] [orbslam3]: Stereo timestamp: L=356.067000000 R=355.900000000
+[stereo-1] [INFO] [1795072646.528423152] [orbslam3]: Stereo timestamp: L=357.100000000 R=357.234000000
+[stereo-1] [INFO] [1795072646.561937217] [orbslam3]: Stereo timestamp: L=359.800000000 R=359.634000000
+[stereo-1] [INFO] [1795072646.615238277] [orbslam3]: Stereo timestamp: L=361.467000000 R=361.567000000
+[stereo-1] Fail to track local map!
+[stereo-1] [INFO] [1795072646.656579524] [orbslam3]: Stereo timestamp: L=361.700000000 R=361.867000000
+[stereo-1] Fail to track local map!
+[stereo-1] [INFO] [1795072646.694752487] [orbslam3]: Stereo timestamp: L=364.200000000 R=364.400000000
+[stereo-1] Fail to track local map!
+[stereo-1] [INFO] [1795072646.733523763] [orbslam3]: Stereo timestamp: L=367.800000000 R=367.834000000
+[stereo-1] Fail to track local map!
+[stereo-1] [INFO] [1795072646.769373138] [orbslam3]: Stereo timestamp: L=371.634000000 R=371.600000000
+[stereo-1] LM: Active map reset recieved
+[stereo-1] LM: Active map reset, waiting...
+[stereo-1] LM: Reseting current map in Local Mapping...
+[stereo-1] LM: End reseting Local Mapping...
+[stereo-1] LM: Reset free the mutex
+[stereo-1] LM: Active map reset, Done!!!
+[stereo-1] mnFirstFrameId = 0
+[stereo-1] mnInitialFrameId = 0
+[stereo-1] 20 Frames set to lost
+[stereo-1] First KF:5; Map init KF:0
+[stereo-1] New Map created with 766 points
+[stereo-1] [INFO] [1795072646.815654932] [orbslam3]: Stereo timestamp: L=380.367000000 R=380.567000000
+[stereo-1] [INFO] [1795072646.863227447] [orbslam3]: Stereo timestamp: L=384.500000000 R=384.534000000
+[stereo-1] [INFO] [1795072646.908070021] [orbslam3]: Stereo timestamp: L=388.735000000 R=388.700000000
+[stereo-1] [INFO] [1795072646.945639853] [orbslam3]: Stereo timestamp: L=392.667000000 R=392.667000000
+[stereo-1] [INFO] [1795072646.981110067] [orbslam3]: Stereo timestamp: L=396.100000000 R=396.135000000
+[stereo-1] [INFO] [1795072647.025013079] [orbslam3]: Stereo timestamp: L=396.800000000 R=396.835000000
+[stereo-1] [INFO] [1795072647.059860474] [orbslam3]: Stereo timestamp: L=399.834000000 R=399.937000000
+[stereo-1] [INFO] [1795072647.107775121] [orbslam3]: Stereo timestamp: L=402.234000000 R=402.234000000
+[stereo-1] [INFO] [1795072647.168048199] [orbslam3]: Stereo timestamp: L=408.800000000 R=408.967000000
+[stereo-1] Fail to track local map!
+[stereo-1] [INFO] [1795072647.223945600] [orbslam3]: Stereo timestamp: L=409.234000000 R=409.434000000
+[stereo-1] LM: Active map reset recieved
+[stereo-1] LM: Active map reset, waiting...
+[stereo-1] LM: Reseting current map in Local Mapping...
+[stereo-1] LM: End reseting Local Mapping...
+[stereo-1] LM: Reset free the mutex
+[stereo-1] LM: Active map reset, Done!!!
+[stereo-1] mnFirstFrameId = 21
+[stereo-1] mnInitialFrameId = 20
+[stereo-1] 29 Frames set to lost
+[stereo-1] First KF:8; Map init KF:5
+[stereo-1] New Map created with 936 points
+[stereo-1] [INFO] [1795072647.275920793] [orbslam3]: Stereo timestamp: L=412.267000000 R=412.367000000
+[stereo-1] [INFO] [1795072647.329116796] [orbslam3]: Stereo timestamp: L=416.367000000 R=416.067000000
+[stereo-1] [INFO] [1795072647.371737983] [orbslam3]: Stereo timestamp: L=423.000000000 R=423.168000000
+[stereo-1] virtual int g2o::SparseOptimizer::optimize(int, bool): 0 vertices to optimize, maybe forgot to call initializeOptimization()
+[stereo-1] virtual int g2o::SparseOptimizer::optimize(int, bool): 0 vertices to optimize, maybe forgot to call initializeOptimization()
+[stereo-1] virtual int g2o::SparseOptimizer::optimize(int, bool): 0 vertices to optimize, maybe forgot to call initializeOptimization()
+[stereo-1] Fail to track local map!
+[stereo-1] [INFO] [1795072647.413117572] [orbslam3]: Stereo timestamp: L=426.001000000 R=426.167000000
+[stereo-1] LM: Active map reset recieved
+[stereo-1] LM: Active map reset, waiting...
+[stereo-1] LM: Reseting current map in Local Mapping...
+[stereo-1] LM: End reseting Local Mapping...
+[stereo-1] LM: Reset free the mutex
+[stereo-1] LM: Active map reset, Done!!!
+[stereo-1] mnFirstFrameId = 31
+[stereo-1] mnInitialFrameId = 30
+[stereo-1] 32 Frames set to lost
+[stereo-1] First KF:11; Map init KF:8
+[stereo-1] New Map created with 856 points
+[stereo-1] [INFO] [1795072647.463661861] [orbslam3]: Stereo timestamp: L=431.034000000 R=430.634000000
+[stereo-1] [INFO] [1795072647.511435774] [orbslam3]: Stereo timestamp: L=434.435000000 R=434.700000000
+[stereo-1] Fail to track local map!
+[stereo-1] [INFO] [1795072647.547708202] [orbslam3]: Stereo timestamp: L=435.100000000 R=435.400000000
+[stereo-1] Relocalized!!
+[stereo-1] [INFO] [1795072647.602212690] [orbslam3]: Stereo timestamp: L=437.400000000 R=437.734000000
+[stereo-1] [INFO] [1795072647.656769215] [orbslam3]: Stereo timestamp: L=442.000000000 R=441.800000000
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)

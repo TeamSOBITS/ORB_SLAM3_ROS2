@@ -1,0 +1,13 @@
+sequence,goal,start_ns,arrival_ns,start_source,arrival_source
+1,jaxa_B,637543000000,666073000000,recorded_event,recorded_event
+2,jaxa_A_return_from_B,679751000000,820884000000,recorded_event,recorded_event
+3,jaxa_C,829015000000,890891000000,recorded_event,recorded_event
+4,jaxa_A_return_from_C,898846000000,952384000000,recorded_event,recorded_event
+5,jaxa_D,961209000000,1018978000000,recorded_event,recorded_event
+6,jaxa_A_return_from_D,1046733500000,1074489000000,recorded_event,recorded_event
+7,jaxa_A_roll30,1077037000000,1104956000000,recorded_event,recorded_event
+8,jaxa_A_return_from_roll30,1119982000000,1135008000000,recorded_event,recorded_event
+9,jaxa_A_yaw30,1136747000000,1150659000000,recorded_event,recorded_event
+10,jaxa_A_return_from_yaw30,1164571000000,1190129000000,recorded_event,recorded_event
+11,jaxa_E_pitch30,1191471000000,1220521000000,recorded_event,recorded_event
+12,jaxa_A_final,1221848000000,1248413000000,recorded_event,recorded_event

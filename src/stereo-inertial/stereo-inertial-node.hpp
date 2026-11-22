@@ -4,11 +4,13 @@
 #include <atomic>
 #include <deque>
 #include <mutex>
+#include <string>
 #include <thread>
 
 #include "rclcpp/rclcpp.hpp"
 #include "sensor_msgs/msg/image.hpp"
 #include "sensor_msgs/msg/imu.hpp"
+#include "std_msgs/msg/string.hpp"
 
 #include "message_filters/subscriber.h"
 #include "message_filters/synchronizer.h"
@@ -44,8 +46,10 @@ private:
     // if the input has no color, empty on failure).
     cv::Mat GetColorImage(const ImageMsg::SharedPtr msg, std::string &encoding);
     void SyncWithImu();
+    void PublishDiagnostics(const rclcpp::Time &stamp);
 
     rclcpp::Subscription<ImuMsg>::SharedPtr subImu_;
+    rclcpp::Publisher<std_msgs::msg::String>::SharedPtr diagnosticsPub_;
     std::shared_ptr<message_filters::Subscriber<ImageMsg>> subImgLeft_;
     std::shared_ptr<message_filters::Subscriber<ImageMsg>> subImgRight_;
     std::shared_ptr<message_filters::Synchronizer<approximate_sync_policy>> syncApproximate_;
@@ -61,6 +65,7 @@ private:
     // Time-synchronized stereo pairs (left, right)
     std::deque<std::pair<ImageMsg::SharedPtr, ImageMsg::SharedPtr>> imgPairBuf_;
     std::mutex bufMutexImg_;
+    size_t maxImagePairBuffer_{5};
 
     bool doRectify_;
     bool doEqual_;
@@ -72,6 +77,9 @@ private:
     std::shared_ptr<orbslam3_ros2::Visualization> visualization_;
 
     std::shared_ptr<orbslam3_ros2::MapSaver> mapSaver_;
+
+    std::string map_frame_id_;
+    std::string camera_frame_id_;
 };
 
 #endif

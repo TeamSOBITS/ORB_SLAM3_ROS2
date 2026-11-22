@@ -19,6 +19,8 @@ StereoSlamNode::StereoSlamNode(
 : Node("ORB_SLAM3_ROS2"),
   m_SLAM(pSLAM)
 {
+    map_frame_id_ = this->declare_parameter<std::string>("map_frame_id", "orbslam3_map");
+    camera_frame_id_ = this->declare_parameter<std::string>("camera_frame_id", "orbslam3_camera");
     odom_pub = this->create_publisher<nav_msgs::msg::Odometry>(
         "/stereo_slam/odom",
         10
@@ -34,11 +36,13 @@ StereoSlamNode::StereoSlamNode(
         10
     );
 
-    m_visualization = std::make_shared<orbslam3_ros2::Visualization>(this);
+    m_visualization = std::make_shared<orbslam3_ros2::Visualization>(
+        this, "/orbslam3/map_points", "/orbslam3/current_frame",
+        map_frame_id_, camera_frame_id_);
     m_mapSaver = std::make_shared<orbslam3_ros2::MapSaver>(this, m_SLAM, strSettingsFile);
     orbslam3_ros2::SetupLocalizationMode(this, m_SLAM);
 
-    slam_path.header.frame_id = "map";
+    slam_path.header.frame_id = map_frame_id_;
 
     stringstream ss(strDoRectify);
     ss >> boolalpha >> doRectify;
@@ -249,8 +253,8 @@ void StereoSlamNode::GrabStereo(
     nav_msgs::msg::Odometry odom;
 
     odom.header.stamp = msgLeft->header.stamp;
-    odom.header.frame_id = "map";
-    odom.child_frame_id = "camera";
+    odom.header.frame_id = map_frame_id_;
+    odom.child_frame_id = camera_frame_id_;
 
     odom.pose.pose.position.x = t.x();
     odom.pose.pose.position.y = t.y();
@@ -266,7 +270,7 @@ void StereoSlamNode::GrabStereo(
     geometry_msgs::msg::PoseStamped pose_stamped;
 
     pose_stamped.header.stamp = msgLeft->header.stamp;
-    pose_stamped.header.frame_id = "map";
+    pose_stamped.header.frame_id = map_frame_id_;
 
     pose_stamped.pose.position.x = t.x();
     pose_stamped.pose.position.y = t.y();

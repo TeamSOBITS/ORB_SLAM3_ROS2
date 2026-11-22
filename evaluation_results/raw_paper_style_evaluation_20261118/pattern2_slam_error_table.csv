@@ -1,0 +1,13 @@
+method,motion,mae_position_mm,mae_attitude_deg,rmse_position_mm,rmse_attitude_deg,valid_samples,status
+ORB-SLAM3 Stereo+IMU,Y translation (A <-> B),,,,,,FAILED: map reset; no truth-based realignment
+ORB-SLAM3 Stereo+IMU,X translation (A <-> C),,,,,,FAILED: map reset; no truth-based realignment
+ORB-SLAM3 Stereo+IMU,Z translation (A <-> D),,,,,,FAILED: map reset; no truth-based realignment
+ORB-SLAM3 Stereo+IMU,Roll rotation (+phi),,,,,,FAILED: map reset; no truth-based realignment
+ORB-SLAM3 Stereo+IMU,Yaw rotation (+psi),,,,,,FAILED: map reset; no truth-based realignment
+ORB-SLAM3 Stereo+IMU,Pitch rotation (+theta),,,,,,FAILED: map reset; no truth-based realignment
+GSORB-SLAM RGB-D,Y translation (A <-> B),712.6205978986757,67.82887224302928,1046.9047596158969,95.95541347113932,79,OK
+GSORB-SLAM RGB-D,X translation (A <-> C),,,,,,N/A: raw waypoint event missing
+GSORB-SLAM RGB-D,Z translation (A <-> D),1143.3612089372712,67.41078086812246,1164.347809741842,68.35751136080906,74,OK
+GSORB-SLAM RGB-D,Roll rotation (+phi),1457.164914592129,87.26579943491686,1457.422091787138,87.28416635391127,11,OK
+GSORB-SLAM RGB-D,Yaw rotation (+psi),319.7719656475928,17.438495819876298,574.382655126987,31.856791058161797,16,OK
+GSORB-SLAM RGB-D,Pitch rotation (+theta),,,,,,N/A: raw waypoint event missing

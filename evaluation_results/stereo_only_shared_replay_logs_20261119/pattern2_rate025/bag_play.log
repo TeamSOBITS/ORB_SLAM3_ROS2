@@ -1,0 +1,9 @@
+[INFO] [1795075939.510329716] [rosbag2_compression]: Decompressing /home/rg-asus-01/slam_eval/shared_pattern2_xyz_verified_input_20261119_023000/shared_pattern2_xyz_verified_input_20261119_023000_0.db3.zstd
+[INFO] [1795075984.582485386] [rosbag2_storage]: Opened database '/home/rg-asus-01/slam_eval/shared_pattern2_xyz_verified_input_20261119_023000/shared_pattern2_xyz_verified_input_20261119_023000_0.db3' for READ_ONLY.
+[INFO] [1795075984.582772565] [rosbag2_player]: Set rate to 0.25
+[INFO] [1795075984.598541878] [rosbag2_player]: Adding keyboard callbacks.
+[INFO] [1795075984.978892567] [rosbag2_player]: Press SPACE for Pause/Resume
+[INFO] [1795075984.978951878] [rosbag2_player]: Press CURSOR_RIGHT for Play Next Message
+[INFO] [1795075984.979044211] [rosbag2_player]: Press CURSOR_UP for Increase Rate 10%
+[INFO] [1795075984.979105597] [rosbag2_player]: Press CURSOR_DOWN for Decrease Rate 10%
+[INFO] [1795075984.980020704] [rosbag2_storage]: Opened database '/home/rg-asus-01/slam_eval/shared_pattern2_xyz_verified_input_20261119_023000/shared_pattern2_xyz_verified_input_20261119_023000_0.db3' for READ_ONLY.

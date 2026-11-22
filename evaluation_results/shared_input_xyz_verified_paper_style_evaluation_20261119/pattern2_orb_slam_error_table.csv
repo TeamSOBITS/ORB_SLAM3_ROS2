@@ -1,0 +1,7 @@
+method,motion,mae_position_mm,mae_attitude_deg,rmse_position_mm,rmse_attitude_deg,valid_samples,status
+ORB-SLAM3 Stereo+IMU,Y translation (A <-> B),3.3170752732844218,0.11058577840936115,5.40870679135609,0.15974593801180711,1956,OK
+ORB-SLAM3 Stereo+IMU,X translation (A <-> C),3.4266354200704328,0.12468269460968474,4.101341553894323,0.13884099353074886,514,OK
+ORB-SLAM3 Stereo+IMU,Z translation (A <-> D),3.687935753885671,0.11358691307275433,4.401548137457237,0.119534457939977,288,OK
+ORB-SLAM3 Stereo+IMU,Roll rotation (+phi),2.6757234327300163,0.11688105437289892,2.8469352779040755,0.12386971363160976,72,OK
+ORB-SLAM3 Stereo+IMU,Yaw rotation (+psi),,,,,,N/A: no valid pose
+ORB-SLAM3 Stereo+IMU,Pitch rotation (+theta),,,,,,N/A: no valid pose

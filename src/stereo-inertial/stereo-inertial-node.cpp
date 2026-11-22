@@ -2,6 +2,8 @@
 
 #include <opencv2/core/core.hpp>
 
+#include <sstream>
+
 using std::placeholders::_1;
 
 StereoInertialNode::StereoInertialNode(ORB_SLAM3::System *SLAM, const string &strSettingsFile, const string &strDoRectify, const string &strDoEqual) :
@@ -58,6 +60,8 @@ StereoInertialNode::StereoInertialNode(ORB_SLAM3::System *SLAM, const string &st
     }
 
     subImu_ = this->create_subscription<ImuMsg>("imu", 1000, std::bind(&StereoInertialNode::GrabImu, this, _1));
+    diagnosticsPub_ = this->create_publisher<std_msgs::msg::String>(
+        "/orbslam3/diagnostics", 30);
 
     // Pair left/right frames by timestamp. The Int-Ball2 sim cameras are not
     // hardware-synchronized: left and right stamps are offset by ~13-14 ms
@@ -65,7 +69,13 @@ StereoInertialNode::StereoInertialNode(ORB_SLAM3::System *SLAM, const string &st
     // ApproximateTime keeps a small queue per side; max_stereo_time_diff only
     // rejects pairs from different frame periods.
     const double maxStereoTimeDiff = this->declare_parameter<double>("max_stereo_time_diff", 0.02);
+    const int configuredImagePairBuffer =
+        this->declare_parameter<int>("max_image_pair_buffer", 5);
+    maxImagePairBuffer_ = configuredImagePairBuffer > 0
+        ? static_cast<size_t>(configuredImagePairBuffer)
+        : 1U;
     RCLCPP_INFO(this->get_logger(), "max_stereo_time_diff: %.3f s", maxStereoTimeDiff);
+    RCLCPP_INFO(this->get_logger(), "max_image_pair_buffer: %zu", maxImagePairBuffer_);
 
     subImgLeft_ = std::make_shared<message_filters::Subscriber<ImageMsg>>(this, "camera/left");
     subImgRight_ = std::make_shared<message_filters::Subscriber<ImageMsg>>(this, "camera/right");
@@ -74,7 +84,11 @@ StereoInertialNode::StereoInertialNode(ORB_SLAM3::System *SLAM, const string &st
     syncApproximate_->setMaxIntervalDuration(rclcpp::Duration::from_seconds(maxStereoTimeDiff));
     syncApproximate_->registerCallback(&StereoInertialNode::GrabStereo, this);
 
-    visualization_ = std::make_shared<orbslam3_ros2::Visualization>(this);
+    map_frame_id_ = this->declare_parameter<std::string>("map_frame_id", "orbslam3_map");
+    camera_frame_id_ = this->declare_parameter<std::string>("camera_frame_id", "orbslam3_camera");
+    visualization_ = std::make_shared<orbslam3_ros2::Visualization>(
+        this, "/orbslam3/map_points", "/orbslam3/current_frame",
+        map_frame_id_, camera_frame_id_);
     mapSaver_ = std::make_shared<orbslam3_ros2::MapSaver>(this, SLAM_, strSettingsFile);
     orbslam3_ros2::SetupLocalizationMode(this, SLAM_);
 
@@ -105,11 +119,28 @@ void StereoInertialNode::GrabStereo(const ImageMsg::SharedPtr msgLeft, const Ima
 {
     std::lock_guard<std::mutex> lock(bufMutexImg_);
 
-    // Keep latency bounded if tracking falls behind.
-    const size_t maxPairs = 5;
-    while (imgPairBuf_.size() >= maxPairs)
+    // Keep latency bounded in live operation.  Bag replay can set a larger
+    // capacity so dropped pairs cannot create a false timestamp jump.
+    while (imgPairBuf_.size() >= maxImagePairBuffer_)
         imgPairBuf_.pop_front();
     imgPairBuf_.emplace_back(msgLeft, msgRight);
+}
+
+void StereoInertialNode::PublishDiagnostics(const rclcpp::Time &stamp)
+{
+    const ORB_SLAM3::System::TrackingDiagnostics diagnostics =
+        SLAM_->GetTrackingDiagnostics();
+    std_msgs::msg::String message;
+    std::ostringstream stream;
+    stream << "stamp_ns=" << stamp.nanoseconds()
+           << ";tracking_state=" << diagnostics.tracking_state
+           << ";has_active_map=" << (diagnostics.has_active_map ? "true" : "false")
+           << ";map_id=" << diagnostics.map_id
+           << ";imu_initialized=" << (diagnostics.imu_initialized ? "true" : "false")
+           << ";inertial_ba1=" << (diagnostics.inertial_ba1 ? "true" : "false")
+           << ";inertial_ba2=" << (diagnostics.inertial_ba2 ? "true" : "false");
+    message.data = stream.str();
+    diagnosticsPub_->publish(message);
 }
 
 cv::Mat StereoInertialNode::GetImage(const ImageMsg::SharedPtr msg)
@@ -226,6 +257,7 @@ void StereoInertialNode::SyncWithImu()
         // SLAM, plus the current snapshot of the active map (anchored to the
         // origin KF, so the IMU-init gravity alignment does not rotate it).
         rclcpp::Time stamp(msgLeft->header.stamp);
+        PublishDiagnostics(stamp);
         if (!imLeftColor.empty())
             visualization_->UpdateMapPointColors(imLeftColor, colorEncoding, SLAM_);
         else

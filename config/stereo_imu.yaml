@@ -75,6 +75,12 @@ IMU.Frequency: 93
 # ("not enough acceleration").
 IMU.fastInit: 1
 
+# Int-Ball2 microgravity mode
+IMU.microgravity: 1
+IMU.Gravity: 0.0
+IMU.ResetOnLowMotion: 0
+IMU.RecentlyLostGraceTime: 5.0
+
 #--------------------------------------------------------------------------------------------
 # ORB Parameters
 #--------------------------------------------------------------------------------------------

@@ -1,0 +1,17 @@
+{
+  "raw_dir": "/home/rg-asus-01/colcon_ws/src/ORB_SLAM3_ROS2/evaluation_results/raw_pattern2_orbslam3_stereo_imu_run01_20261118_104720",
+  "method": "orbslam3_stereo_imu",
+  "pattern": "pattern2",
+  "measurement_start_ns": 247845000000,
+  "measurement_end_ns": 578094000000,
+  "alignment_policy": "one frozen initial SE(3), no scale fit",
+  "alignment_stamp_ns": 247867000000,
+  "aligned_generation": 1,
+  "realign_after_reset": false,
+  "truth_source": "inverse(base<-iss_body) * (base<-body)",
+  "truth_used_by_slam": false,
+  "valid_pose_count": 20,
+  "invalid_pose_count": 7091,
+  "path_reset_count": 98,
+  "segments_with_missing_waypoint_events": 0
+}

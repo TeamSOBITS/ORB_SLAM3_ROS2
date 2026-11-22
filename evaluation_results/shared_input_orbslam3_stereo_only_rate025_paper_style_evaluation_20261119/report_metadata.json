@@ -1,0 +1,57 @@
+{
+  "policy": {
+    "truth_used_by_slam": false,
+    "alignment": "single initial SE(3) pair only",
+    "scale_fit": false,
+    "trajectory_fit": false,
+    "reset_realignment": false,
+    "truth_input": "raw /tf recorded during isolated shared-bag replay; never supplied to SLAM",
+    "truth_time_matching": "bounded linear position + quaternion SLERP interpolation",
+    "max_truth_bracket_ms": 500.0,
+    "missing_data_interpolation": false,
+    "event_time_repair": "host-epoch waypoint timestamps are order-interpolated only between surrounding recorded simulated-time events; no TF or pose is used",
+    "per_method_tables": true
+  },
+  "runs": [
+    {
+      "raw_dir": "/home/rg-asus-01/colcon_ws/src/ORB_SLAM3_ROS2/evaluation_results/shared_input_pattern1_orbslam3_stereo_only_rate025_run01_20261119",
+      "method": "orbslam3_stereo",
+      "pattern": "pattern1",
+      "measurement_start_ns": 0,
+      "measurement_end_ns": 449630000000,
+      "alignment_policy": "one frozen initial SE(3), no scale fit",
+      "alignment_stamp_ns": 318100000000,
+      "aligned_generation": 0,
+      "realign_after_reset": false,
+      "truth_source": "/home/rg-asus-01/colcon_ws/src/ORB_SLAM3_ROS2/evaluation_results/shared_input_pattern1_orbslam3_stereo_only_rate025_run01_20261119/truth_tf_raw.csv",
+      "truth_transform": "inverse(base<-iss_body) * (base<-body)",
+      "truth_interpolation": "linear position + quaternion SLERP; no extrapolation",
+      "max_truth_bracket_ms": 500.0,
+      "truth_used_by_slam": false,
+      "valid_pose_count": 3072,
+      "invalid_pose_count": 920,
+      "path_reset_count": 0,
+      "segments_with_missing_waypoint_events": 0
+    },
+    {
+      "raw_dir": "/home/rg-asus-01/colcon_ws/src/ORB_SLAM3_ROS2/evaluation_results/shared_input_pattern2_xyz_verified_orbslam3_stereo_only_rate025_run01_20261119",
+      "method": "orbslam3_stereo",
+      "pattern": "pattern2",
+      "measurement_start_ns": 0,
+      "measurement_end_ns": 1258347000000,
+      "alignment_policy": "one frozen initial SE(3), no scale fit",
+      "alignment_stamp_ns": 597434000000,
+      "aligned_generation": 0,
+      "realign_after_reset": false,
+      "truth_source": "/home/rg-asus-01/colcon_ws/src/ORB_SLAM3_ROS2/evaluation_results/shared_input_pattern2_xyz_verified_orbslam3_stereo_only_rate025_run01_20261119/truth_tf_raw.csv",
+      "truth_transform": "inverse(base<-iss_body) * (base<-body)",
+      "truth_interpolation": "linear position + quaternion SLERP; no extrapolation",
+      "max_truth_bracket_ms": 500.0,
+      "truth_used_by_slam": false,
+      "valid_pose_count": 6273,
+      "invalid_pose_count": 7685,
+      "path_reset_count": 0,
+      "segments_with_missing_waypoint_events": 0
+    }
+  ]
+}

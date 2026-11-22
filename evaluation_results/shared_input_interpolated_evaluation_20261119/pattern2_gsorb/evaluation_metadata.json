@@ -1,0 +1,20 @@
+{
+  "raw_dir": "/home/rg-asus-01/colcon_ws/src/ORB_SLAM3_ROS2/evaluation_results/shared_input_pattern2_gsorb_rgbd_run01_20261119_061343",
+  "method": "gsorb_rgbd",
+  "pattern": "pattern2",
+  "measurement_start_ns": 195405000000,
+  "measurement_end_ns": 459919000000,
+  "alignment_policy": "one frozen initial SE(3), no scale fit",
+  "alignment_stamp_ns": 195568000000,
+  "aligned_generation": 0,
+  "realign_after_reset": false,
+  "truth_source": "/home/rg-asus-01/colcon_ws/src/ORB_SLAM3_ROS2/evaluation_results/shared_input_paper_style_evaluation_20261119/pattern2_truth_tf_direct_from_bag.csv",
+  "truth_transform": "inverse(base<-iss_body) * (base<-body)",
+  "truth_interpolation": "linear position + quaternion SLERP; no extrapolation",
+  "max_truth_bracket_ms": 500.0,
+  "truth_used_by_slam": false,
+  "valid_pose_count": 484,
+  "invalid_pose_count": 130,
+  "path_reset_count": 0,
+  "segments_with_missing_waypoint_events": 0
+}

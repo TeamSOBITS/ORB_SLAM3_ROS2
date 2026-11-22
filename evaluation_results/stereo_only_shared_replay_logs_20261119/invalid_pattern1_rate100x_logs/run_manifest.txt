@@ -1,0 +1,4 @@
+bag=/home/rg-asus-01/slam_eval/shared_pattern1_input_20261119_013000
+rate=100
+mode=stereo
+truth_used_by_slam=false

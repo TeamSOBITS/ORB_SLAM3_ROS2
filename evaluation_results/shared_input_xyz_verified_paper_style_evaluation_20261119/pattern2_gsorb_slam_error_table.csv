@@ -1,0 +1,7 @@
+method,motion,mae_position_mm,mae_attitude_deg,rmse_position_mm,rmse_attitude_deg,valid_samples,status
+GSORB-SLAM RGB-D,Y translation (A <-> B),45.36419739805691,2.473396801975338,95.84535519625886,7.107585614842091,341,OK
+GSORB-SLAM RGB-D,X translation (A <-> C),100.41649435548314,2.9922961137710287,134.17160570649995,3.995484385641231,59,OK
+GSORB-SLAM RGB-D,Z translation (A <-> D),,,,,,N/A: no valid pose
+GSORB-SLAM RGB-D,Roll rotation (+phi),,,,,,N/A: no valid pose
+GSORB-SLAM RGB-D,Yaw rotation (+psi),,,,,,N/A: no valid pose
+GSORB-SLAM RGB-D,Pitch rotation (+theta),,,,,,N/A: no valid pose

@@ -1,0 +1,2 @@
+[INFO] [1795073673.478897848] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[ros2run]: Segmentation fault

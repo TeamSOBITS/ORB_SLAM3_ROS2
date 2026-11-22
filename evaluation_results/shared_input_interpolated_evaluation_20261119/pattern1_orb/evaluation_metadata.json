@@ -1,0 +1,20 @@
+{
+  "raw_dir": "/home/rg-asus-01/colcon_ws/src/ORB_SLAM3_ROS2/evaluation_results/shared_input_pattern1_orbslam3_stereo_imu_run01_20261119_055608",
+  "method": "orbslam3_stereo_imu",
+  "pattern": "pattern1",
+  "measurement_start_ns": 333807000000,
+  "measurement_end_ns": 449649000000,
+  "alignment_policy": "one frozen initial SE(3), no scale fit",
+  "alignment_stamp_ns": 333834000000,
+  "aligned_generation": 0,
+  "realign_after_reset": false,
+  "truth_source": "/home/rg-asus-01/colcon_ws/src/ORB_SLAM3_ROS2/evaluation_results/shared_input_paper_style_evaluation_20261119/pattern1_truth_tf_direct_from_bag.csv",
+  "truth_transform": "inverse(base<-iss_body) * (base<-body)",
+  "truth_interpolation": "linear position + quaternion SLERP; no extrapolation",
+  "max_truth_bracket_ms": 500.0,
+  "truth_used_by_slam": false,
+  "valid_pose_count": 2068,
+  "invalid_pose_count": 607,
+  "path_reset_count": 0,
+  "segments_with_missing_waypoint_events": 0
+}
