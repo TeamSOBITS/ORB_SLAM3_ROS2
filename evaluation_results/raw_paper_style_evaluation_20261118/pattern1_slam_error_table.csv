@@ -1,7 +1,0 @@
-method,motion,mae_position_mm,mae_attitude_deg,rmse_position_mm,rmse_attitude_deg,valid_samples,status
-ORB-SLAM3 Stereo+IMU,near_dock -> nav_entry,,,,,,FAILED: map reset; no truth-based realignment
-ORB-SLAM3 Stereo+IMU,nav_entry -> inspection_entry_3,,,,,,FAILED: map reset; no truth-based realignment
-ORB-SLAM3 Stereo+IMU,Overall motion,,,,,,FAILED: map reset; no truth-based realignment
-GSORB-SLAM RGB-D,near_dock -> nav_entry,29.339531153188815,1.174187445652935,39.92123380299097,1.7506041931356358,136,OK
-GSORB-SLAM RGB-D,nav_entry -> inspection_entry_3,868.7914906114435,20.29912582015918,1210.5123413921826,27.45988972762284,71,OK
-GSORB-SLAM RGB-D,Overall motion,317.26749792389455,7.733948917101936,709.6841952709393,16.144579452448127,207,OK

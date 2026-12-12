@@ -1,4 +1,0 @@
-receive_stamp_ns,data,timestamp_source
-333806000000,waypoint:ARRIVAL:near_dock:success,recorded_sim_time
-385713000000,waypoint:ARRIVAL:nav_entry:success,recorded_sim_time
-439612000000,waypoint:ARRIVAL:inspection_entry_3:success,recorded_sim_time

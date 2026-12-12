@@ -1,4 +1,0 @@
-waypoint,sequence_index,goal_start_stamp_ns,arrival_stamp_ns,evaluation_start_stamp_ns,evaluation_end_stamp_ns,result
-near_dock,1,,664513000000,666513000000,669513000000,success
-nav_entry,2,679450000000,724585000000,726585000000,729585000000,success
-inspection_entry_3,3,753594000000,802054000000,804054000000,807054000000,success

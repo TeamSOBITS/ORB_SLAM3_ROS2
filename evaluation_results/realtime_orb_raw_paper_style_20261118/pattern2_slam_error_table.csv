@@ -1,7 +1,0 @@
-method,motion,mae_position_mm,mae_attitude_deg,rmse_position_mm,rmse_attitude_deg,valid_samples,status
-ORB-SLAM3 Stereo+IMU,Y translation (A <-> B),3.597277103127035,0.14821969796917842,5.486772775720352,0.22077979887958957,169,OK
-ORB-SLAM3 Stereo+IMU,X translation (A <-> C),,,,,,FAILED: map reset; no truth-based realignment
-ORB-SLAM3 Stereo+IMU,Z translation (A <-> D),,,,,,FAILED: map reset; no truth-based realignment
-ORB-SLAM3 Stereo+IMU,Roll rotation (+phi),,,,,,FAILED: map reset; no truth-based realignment
-ORB-SLAM3 Stereo+IMU,Yaw rotation (+psi),,,,,,FAILED: map reset; no truth-based realignment
-ORB-SLAM3 Stereo+IMU,Pitch rotation (+theta),,,,,,FAILED: map reset; no truth-based realignment

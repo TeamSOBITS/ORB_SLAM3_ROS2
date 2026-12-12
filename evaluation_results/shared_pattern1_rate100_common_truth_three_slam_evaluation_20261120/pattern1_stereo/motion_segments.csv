@@ -1,3 +1,0 @@
-sequence,goal,start_ns,arrival_ns,start_source,arrival_source
-1,nav_entry,333806000000,385713000000,previous_recorded_arrival,recorded_event
-2,inspection_entry_3,385713000001,439612000000,previous_recorded_arrival,recorded_event

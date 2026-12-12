@@ -1,8 +1,0 @@
-stamp_ns,elapsed_s,event_type,severity,details
-664513000000,17.454000,waypoint_arrival,info,near_dock:success
-679450000000,32.391000,waypoint_start,info,nav_entry
-724585000000,77.526000,waypoint_arrival,info,nav_entry:success
-752599000000,105.540000,optimizer_warning,warning,g2o reported 0 vertices to optimize while tracking_state remained 2
-753594000000,106.535000,waypoint_start,info,inspection_entry_3
-802054000000,154.995000,waypoint_arrival,info,inspection_entry_3:success
-821248000000,174.189000,optimizer_warning_repeated,warning,g2o 0 vertices to optimize repeated through final waypoint

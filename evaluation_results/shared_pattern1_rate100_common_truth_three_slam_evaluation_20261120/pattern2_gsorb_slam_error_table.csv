@@ -1,7 +1,0 @@
-method,motion,mae_position_mm,mae_attitude_deg,rmse_position_mm,rmse_attitude_deg,valid_samples,status
-GSORB-SLAM RGB-D,Y translation (A <-> B),,,,,,N/A: raw waypoint event missing
-GSORB-SLAM RGB-D,X translation (A <-> C),,,,,,N/A: raw waypoint event missing
-GSORB-SLAM RGB-D,Z translation (A <-> D),,,,,,N/A: raw waypoint event missing
-GSORB-SLAM RGB-D,Roll rotation (+phi),,,,,,N/A: raw waypoint event missing
-GSORB-SLAM RGB-D,Pitch rotation (+theta),,,,,,N/A: raw waypoint event missing
-GSORB-SLAM RGB-D,Yaw rotation (+psi),,,,,,N/A: raw waypoint event missing

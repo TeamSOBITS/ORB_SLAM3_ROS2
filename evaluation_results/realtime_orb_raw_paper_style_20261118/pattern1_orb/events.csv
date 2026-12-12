@@ -1,6 +1,0 @@
-stamp_ns,elapsed_s,event_type,severity,details
-213828000000,38.361000,waypoint_arrival,info,near_dock:success
-228824000000,53.357000,waypoint_start,info,nav_entry
-268777000000,93.310000,waypoint_arrival,info,nav_entry:success
-281765000000,106.298000,waypoint_start,info,inspection_entry_3
-325519000000,150.052000,waypoint_arrival,info,inspection_entry_3:success

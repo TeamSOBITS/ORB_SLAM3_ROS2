@@ -1,1 +1,0 @@
-[INFO] [1795074774.157143372] [record_localization_raw_csv]: Recording raw orbslam3_stereo/pattern2_rate100: /orbslam3/path, /tf[iss_body <- body] -> /home/rg-asus-01/colcon_ws/src/ORB_SLAM3_ROS2/evaluation_results/shared_input_pattern2_xyz_verified_orbslam3_stereo_only_rate100_run01_20261119

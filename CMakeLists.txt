@@ -30,7 +30,13 @@ find_package(OpenCV REQUIRED)
 find_package(rosidl_default_generators REQUIRED)
 # find_package(ORB_SLAM3 REQUIRED)
 
-set(ORB_SLAM3_ROOT_DIR "/home/rg-asus-01/ORB_SLAM3")
+set(ORB_SLAM3_ROOT_DIR "$ENV{HOME}/ORB_SLAM3" CACHE PATH
+  "Path to the built ORB-SLAM3 source tree")
+if(NOT EXISTS "${ORB_SLAM3_ROOT_DIR}/lib/libORB_SLAM3.so")
+  message(FATAL_ERROR
+    "ORB-SLAM3 library not found at ${ORB_SLAM3_ROOT_DIR}/lib/libORB_SLAM3.so. "
+    "Build ORB-SLAM3 first or set -DORB_SLAM3_ROOT_DIR=<path>.")
+endif()
 
 set(ORB_SLAM3_LIBRARY
     ${ORB_SLAM3_ROOT_DIR}/lib/libORB_SLAM3.so
@@ -61,7 +67,7 @@ rosidl_get_typesupport_target(cpp_typesupport_target ${PROJECT_NAME} rosidl_type
 # --------------------------------------------------------------------------
 # Shared RViz2 visualization helper (map_points PointCloud2 + current_frame
 # Image), used by all four SLAM executables. Requires System::GetAllMapPoints()
-# — see ORB_SLAM3_core_patch/add-GetAllMapPoints.patch.
+# The linked ORB-SLAM3 fork must provide System::GetAllMapPoints().
 # --------------------------------------------------------------------------
 add_library(orbslam3_visualization STATIC
   src/orbslam3-visualization.cpp
@@ -192,7 +198,7 @@ install(PROGRAMS
   DESTINATION lib/${PROJECT_NAME}
 )
 
-# Install launch files, RViz2 config, and settings YAMLs/vocabulary layout
+# Install launch files, RViz2 config, and settings YAMLs
 # referenced by launch/orbslam3.launch.py.
 install(DIRECTORY launch rviz config
   DESTINATION share/${PROJECT_NAME}/
