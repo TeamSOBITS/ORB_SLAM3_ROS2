@@ -2,7 +2,7 @@
 
 [日本語](README.md) | [English](README_en.md)
 
-A ROS 2 Humble wrapper for ORB-SLAM3. One launch file selects monocular, stereo, RGB-D, or stereo-inertial SLAM and accepts the input topic names as launch arguments. The package publishes map points, the tracked image, camera odometry, and the camera path.
+An ORB-SLAM3 wrapper for ROS 2 Humble. Set the method and input topics in the launch file. It publishes map points, tracked images, odometry, and paths.
 
 ## Contents
 
@@ -48,44 +48,79 @@ ORB_SLAM3_ROS2/                 # Repository root; the ROS 2 package is named or
 | ROS | ROS 2 Humble |
 | ORB-SLAM3 core | The `main` branch of [TeamSOBITS/ORB_SLAM3](https://github.com/TeamSOBITS/ORB_SLAM3) |
 
-This wrapper uses `System::GetAllMapPoints()` and `System::SaveMap()` from the fork above. The unmodified upstream ORB-SLAM3 library cannot build this package. Provide a settings YAML calibrated for your camera, stereo baseline, and IMU.
+This wrapper requires two APIs added to the core above. Upstream ORB-SLAM3 alone cannot build it. Provide a YAML file calibrated for your sensors.
 
 ## Installation
 
-First, build the core using the [ORB-SLAM3 core README](https://github.com/TeamSOBITS/ORB_SLAM3/blob/main/README_en.md). Confirm that `lib/libORB_SLAM3.so` and `Vocabulary/ORBvoc.txt` exist.
+Build the [ORB-SLAM3 core](https://github.com/TeamSOBITS/ORB_SLAM3/blob/main/README_en.md) first. This wrapper needs the shared library and `ORBvoc.txt`.
 
-Source ROS 2 Humble and clone the wrapper.
+Source ROS 2 Humble.
+
+```bash
+source /opt/ros/humble/setup.bash
+```
+
+Go to the workspace source directory.
 
 ```bash
 cd ~/colcon_ws/src
 ```
+
+Clone the wrapper.
+
 ```bash
 git clone https://github.com/TeamSOBITS/ORB_SLAM_ROS2.git ORB_SLAM3_ROS2
 ```
+
+Enter the cloned directory.
+
 ```bash
 cd ORB_SLAM3_ROS2
+```
+
+Install the ROS 2 dependencies.
+
+```bash
 bash install.sh
 ```
+
+Return to the workspace.
+
 ```bash
 cd ~/colcon_ws
+```
+
+Build the wrapper.
+
+```bash
 colcon build --symlink-install
 ```
+
+Source the built workspace.
+
 ```bash
 source install/setup.bash
 ```
 
-The CMake argument can be omitted when the core is in `~/ORB_SLAM3`. Otherwise, set `ORB_SLAM3_ROOT_DIR` to its location.
+If the core is outside `~/ORB_SLAM3`, pass `-DORB_SLAM3_ROOT_DIR=<core-path>` when building.
 
-If the build cannot find `sophus/se3.hpp`, install the bundled Sophus library and rebuild the wrapper.
+If Sophus headers are missing, go to the core's build directory.
 
 ```bash
 cd ~/ORB_SLAM3/Thirdparty/Sophus/build
+```
+
+Install the bundled Sophus.
+
+```bash
 sudo make install
 ```
 
 ## Launching SLAM
 
-Before launching, edit the default values for `mode`, `vocabulary_file`, `config_file`, and the input topics used by your method in [orbslam3.launch.py](launch/orbslam3.launch.py). Set the sensor YAML to match your camera and IMU calibration.
+In [orbslam3.launch.py](launch/orbslam3.launch.py), set `mode`, file paths, and input topics. Use actual sensor calibration in the YAML file.
+
+Launch the selected SLAM method.
 
 ```bash
 ros2 launch orbslam3 orbslam3.launch.py
@@ -98,7 +133,14 @@ ros2 launch orbslam3 orbslam3.launch.py
 | RGB-D | `rgbd` | Uses color and depth images |
 | Stereo + IMU | `stereo-inertial` | Combines stereo images with IMU measurements |
 
-`config_file` accepts an absolute path or a file name under the package's `config/` directory. When omitted, the defaults are `config/mono.yaml`, `config/stereo.yaml`, `config/rgb-d/RealSense_D435i.yaml`, and `config/stereo_imu.yaml` for the four methods, respectively. These YAML files are not universal camera calibrations.
+Set `config_file` to an absolute path or a name under `config/`. The defaults are below; adapt them to your sensor.
+
+| `mode` | Default `config_file` |
+| --- | --- |
+| `mono` | `config/mono.yaml` |
+| `stereo` | `config/stereo.yaml` |
+| `rgbd` | `config/rgb-d/RealSense_D435i.yaml` |
+| `stereo-inertial` | `config/stereo_imu.yaml` |
 
 | Main argument | Purpose | Default |
 | --- | --- | --- |
@@ -112,11 +154,11 @@ ros2 launch orbslam3 orbslam3.launch.py
 | `imu_msg_type` | `sensor_msgs` or `ib2` | `sensor_msgs` |
 | `iss_alignment` | Start the Int-Ball2 truth alignment node | `false` |
 
-Other defaults can also be edited in the launch file. Set `rviz` and `map_gui` to `false` for headless operation, or set `use_sim_time` to `true` when consuming a simulator or rosbag `/clock`.
+Set `rviz` and `map_gui` to `false` for headless use. Set `use_sim_time` to `true` when using `/clock`.
 
 ## Input and output topics
 
-Image inputs use `sensor_msgs/msg/Image`. Monocular camera information uses `sensor_msgs/msg/CameraInfo`. The standard stereo-inertial IMU input uses `sensor_msgs/msg/Imu`. Image timestamps and calibration settings must match the sensor data.
+Images use `sensor_msgs/msg/Image`, monocular camera info uses `CameraInfo`, and standard IMU data uses `Imu`. Match timestamps and calibration to the sensor.
 
 | Output topic | Type | Description |
 | --- | --- | --- |
@@ -127,13 +169,15 @@ Image inputs use `sensor_msgs/msg/Image`. Monocular camera information uses `sen
 
 ## Saving and loading a map
 
-Press **Save** in the map saving GUI started by the launch file, or call `/orbslam3/save_map`. Set the directory with `map_dir` and the initial name with `map_name`. Saving creates a `.osa` atlas and a `.yaml` copy of the launch settings.
+Use **Save** in the GUI or call `/orbslam3/save_map`. Set the location with `map_dir` and `map_name`. This creates a `.osa` map and a `.yaml` settings copy.
 
 To change the save location, edit the `map_dir` default in `orbslam3.launch.py`.
 
-Localization with a saved map supports `stereo` and `stereo-inertial`. Use the same method used to save the map. `map_file` accepts a map name or a path to its `.yaml` or `.osa` file.
+Saved-map localization supports `stereo` and `stereo-inertial`. Use the original method and set `map_file` to a map name or file path.
 
-Before localizing, edit the `mode`, `map_dir`, and `map_file` defaults in [orbslam3_localization.launch.py](launch/orbslam3_localization.launch.py). Set the input topic defaults in `orbslam3.launch.py`.
+Set `mode`, `map_dir`, and `map_file` in the [localization launch file](launch/orbslam3_localization.launch.py). Set input topics in `orbslam3.launch.py`.
+
+Launch localization with the saved map.
 
 ```bash
 ros2 launch orbslam3 orbslam3_localization.launch.py
@@ -141,9 +185,23 @@ ros2 launch orbslam3 orbslam3_localization.launch.py
 
 ## Using Int-Ball2
 
-The bundled `mono.yaml`, `stereo.yaml`, and `stereo_imu.yaml` files, as well as some default topic names, target the Int-Ball2 simulator. Its `cameraR_link` is physically the left camera, so the left input is `/camera_right/image_raw` and the right input is `/camera_left/image_raw`.
+Some bundled settings and topic defaults target Int-Ball2. Its `cameraR_link` is physically on the left, so use these stereo inputs:
 
-For stereo-inertial SLAM, set the defaults in `orbslam3.launch.py`: `mode` to `stereo-inertial`, `imu_topic` to `/imu/imu`, `imu_msg_type` to `ib2`, and `use_sim_time` to `true`. The IMU relay requires `ib2_msgs`. For truth alignment, set `iss_alignment` to `true` and install the separate `slam_iss_alignment` package. See the [Int-Ball2 stereo-inertial notes](docs/stereo_inertial_ib2.md).
+| Stereo input | Topic |
+| --- | --- |
+| Left | `/camera_right/image_raw` |
+| Right | `/camera_left/image_raw` |
+
+Set these defaults in `orbslam3.launch.py` for stereo + IMU. The IMU relay requires `ib2_msgs`.
+
+| Setting | Value |
+| --- | --- |
+| `mode` | `stereo-inertial` |
+| `imu_topic` | `/imu/imu` |
+| `imu_msg_type` | `ib2` |
+| `use_sim_time` | `true` |
+
+Truth alignment requires `iss_alignment=true` and `slam_iss_alignment`. See the [Int-Ball2 notes](docs/stereo_inertial_ib2.md).
 
 ## Troubleshooting
 

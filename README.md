@@ -4,13 +4,13 @@
 
 ## 概要
 
-ORB-SLAM3をROS 2 Humbleから使うためのラッパーパッケージです。単眼、ステレオ、RGB-D、ステレオ＋IMUを一つのlaunchファイルで選択し、入力トピックを起動時に指定できます。地図点群、追跡画像、自己位置、軌跡をROS 2に出力します。
+ORB-SLAM3のROS 2 Humble用ラッパーです。launchファイルで手法と入力トピックを設定します。地図点群、追跡画像、自己位置、軌跡を出力します。
 
 ## 目次
 
 - [パッケージ構成](#パッケージ構成)
 - [動作環境](#動作環境)
-- [セットアップ](#セットアップ)
+- [インストール方法](#インストール方法)
 - [起動方法](#起動方法)
 - [入出力トピック](#入出力トピック)
 - [地図の保存と自己位置推定](#地図の保存と自己位置推定)
@@ -50,51 +50,79 @@ ORB_SLAM3_ROS2/                 # リポジトリルート。ROS 2パッケー�
 | ROS    | Humble Hawksbill |
 | ORB-SLAM3本体 | [TeamSOBITS/ORB_SLAM3](https://github.com/TeamSOBITS/ORB_SLAM3) の`main`ブランチ |
 
-本パッケージは上記ORB-SLAM3本体に追加された`System::GetAllMapPoints()`と`System::SaveMap()`を使います。元のORB-SLAM3だけではビルドできません。カメラの内部パラメータ、歪み、ステレオ基線、IMU設定は、使用するセンサに合ったYAMLを指定してください。
+上記ORB-SLAM3本体に追加された2つのAPIが必要です。元のORB-SLAM3ではビルドできません。センサに合うキャリブレーションYAMLも用意してください。
 
 ## インストール方法
 
-先に[ORB-SLAM3本体のREADME](https://github.com/TeamSOBITS/ORB_SLAM3#readme)に従って本体をビルドし、`lib/libORB_SLAM3.so`と`Vocabulary/ORBvoc.txt`があることを確認してください。
+先に[ORB-SLAM3本体](https://github.com/TeamSOBITS/ORB_SLAM3#readme)をビルドします。共有ライブラリと`ORBvoc.txt`が必要です。
 
-ROS 2 Humbleを読み込み、ラッパーを取得します。
+ROS 2 Humbleを読み込みます。
 
-ROS2 ワークスペースの `src` フォルダに移動します．
+```bash
+source /opt/ros/humble/setup.bash
+```
+
+ワークスペースの`src`へ移動します。
+
 ```bash
 cd ~/colcon_ws/src
 ```
-本レポジトリをクローンします．
+
+ラッパーを取得します。
+
 ```bash
 git clone https://github.com/TeamSOBITS/ORB_SLAM_ROS2.git ORB_SLAM3_ROS2
 ```
-レポジトリの中へ移動します．
+
+取得したディレクトリへ移動します。
+
 ```bash
 cd ORB_SLAM3_ROS2
 ```
-依存パッケージをインストールします．
+
+ROS 2側の依存を導入します。
+
 ```bash
 bash install.sh
 ```
-パッケージをビルドします．
+
+ワークスペースへ戻ります。
+
 ```bash
 cd ~/colcon_ws
+```
+
+ラッパーをビルドします。
+
+```bash
 colcon build --symlink-install
 ```
+
+ビルドしたパッケージを読み込みます。
+
 ```bash
 source install/setup.bash
 ```
 
-ORB-SLAM3本体が`~/ORB_SLAM3`にある場合、`--cmake-args`は省略できます。別の場所に置いた場合は、`ORB_SLAM3_ROOT_DIR`にそのパスを指定してください。
+本体が`~/ORB_SLAM3`以外にある場合は、ビルド時に`-DORB_SLAM3_ROOT_DIR=<本体のパス>`を指定します。
 
-ビルド時に`sophus/se3.hpp`が見つからない場合は、本体に同梱されたSophusをインストールしてから再度ビルドします。
+Sophusのヘッダが見つからない場合は、本体のビルドディレクトリへ移動します。
 
 ```bash
 cd ~/ORB_SLAM3/Thirdparty/Sophus/build
+```
+
+同梱のSophusをインストールします。
+
+```bash
 sudo make install
 ```
 
 ## 起動方法
 
-起動前に[orbslam3.launch.py](launch/orbslam3.launch.py)内の`mode`、`vocabulary_file`、`config_file`、使用する入力トピックの既定値を環境に合わせて書き換えます。センサ用YAMLには実際のカメラ・IMUのキャリブレーション値を設定してください。
+先に[orbslam3.launch.py](launch/orbslam3.launch.py)の`mode`、各ファイルのパス、入力トピックを設定します。YAMLには実機のキャリブレーション値を入れます。
+
+設定した手法でSLAMを起動します。
 
 ```bash
 ros2 launch orbslam3 orbslam3.launch.py
@@ -107,7 +135,14 @@ ros2 launch orbslam3 orbslam3.launch.py
 | RGB-D | `rgbd` | カラー画像と深度画像を使う |
 | ステレオ＋IMU | `stereo-inertial` | ステレオ画像とIMUを組み合わせる |
 
-`config_file`には絶対パス、またはパッケージの`config/`内のファイル名を指定できます。省略時は`mono`に`config/mono.yaml`、`stereo`に`config/stereo.yaml`、`rgbd`に`config/rgb-d/RealSense_D435i.yaml`、`stereo-inertial`に`config/stereo_imu.yaml`を使います。これらはセンサに関係なく使える設定ではありません。
+`config_file`には絶対パスか`config/`内のファイル名を設定します。既定のYAMLは次のとおりです。実際のセンサに合わせて変更してください。
+
+| `mode` | 既定の`config_file` |
+| --- | --- |
+| `mono` | `config/mono.yaml` |
+| `stereo` | `config/stereo.yaml` |
+| `rgbd` | `config/rgb-d/RealSense_D435i.yaml` |
+| `stereo-inertial` | `config/stereo_imu.yaml` |
 
 | 主な引数 | 内容 | 既定値 |
 | --- | --- | --- |
@@ -121,11 +156,11 @@ ros2 launch orbslam3 orbslam3.launch.py
 | `imu_msg_type` | `sensor_msgs`または`ib2` | `sensor_msgs` |
 | `iss_alignment` | Int-Ball2の真値との位置合わせノードを起動 | `false` |
 
-その他の設定もlaunchファイル内の既定値で変更できます。ウィンドウを開かない場合は`rviz`と`map_gui`を`false`に、シミュレータやrosbagの`/clock`を使う場合は`use_sim_time`を`true`にします。
+画面が不要なら`rviz`と`map_gui`を`false`にします。`/clock`を使う場合は`use_sim_time`を`true`にします。
 
 ## 入出力トピック
 
-画像入力は`mono`、`stereo`、`rgbd`で`sensor_msgs/msg/Image`です。`mono`のカメラ情報は`sensor_msgs/msg/CameraInfo`、`stereo-inertial`の通常のIMU入力は`sensor_msgs/msg/Imu`です。画像の時刻とキャリブレーション設定が一致している必要があります。
+画像入力は`sensor_msgs/msg/Image`、単眼のカメラ情報は`CameraInfo`、通常のIMU入力は`Imu`です。画像時刻とキャリブレーションを合わせてください。
 
 | 出力トピック | 型 | 内容 |
 | --- | --- | --- |
@@ -136,13 +171,15 @@ ros2 launch orbslam3 orbslam3.launch.py
 
 ## 地図の保存と自己位置推定
 
-launchで表示される地図保存GUIの**Save**、または`/orbslam3/save_map`サービスで地図を保存できます。保存先は`map_dir`、初期名は`map_name`で指定します。`.osa`（地図）と`.yaml`（起動設定のコピー）が作成されます。
+地図保存GUIの**Save**か`/orbslam3/save_map`で保存します。`map_dir`と`map_name`で保存先を指定します。地図の`.osa`と設定の`.yaml`ができます。
 
 保存先を変更する場合は、`orbslam3.launch.py`の`map_dir`の既定値を編集します。
 
-保存した地図での自己位置推定は`stereo`と`stereo-inertial`に対応します。保存時と同じ手法を指定してください。`map_file`には地図名、`.yaml`、または`.osa`のパスを指定できます。
+地図を使う自己位置推定は`stereo`と`stereo-inertial`に対応します。保存時と同じ手法を選び、`map_file`に地図名かファイルパスを設定します。
 
-自己位置推定を行う前に[orbslam3_localization.launch.py](launch/orbslam3_localization.launch.py)の`mode`、`map_dir`、`map_file`の既定値を編集し、入力トピックは`orbslam3.launch.py`に設定します。
+先に[自己位置推定用launch](launch/orbslam3_localization.launch.py)の`mode`、`map_dir`、`map_file`を設定します。入力トピックは`orbslam3.launch.py`で設定します。
+
+保存した地図で自己位置推定を起動します。
 
 ```bash
 ros2 launch orbslam3 orbslam3_localization.launch.py
@@ -150,9 +187,23 @@ ros2 launch orbslam3 orbslam3_localization.launch.py
 
 ## Int-Ball2で使う場合
 
-同梱の`mono.yaml`、`stereo.yaml`、`stereo_imu.yaml`と一部の既定トピックはInt-Ball2シミュレータ向けです。`cameraR_link`が物理的に左側のため、ステレオの左入力は`/camera_right/image_raw`、右入力は`/camera_left/image_raw`です。
+同梱の設定と一部の既定トピックはInt-Ball2向けです。`cameraR_link`が物理的に左側なので、左右の入力は次の対応です。
 
-ステレオ＋IMUを使う場合は`orbslam3.launch.py`で`mode`を`stereo-inertial`、`imu_topic`を`/imu/imu`、`imu_msg_type`を`ib2`、`use_sim_time`を`true`にします。`ib2_msgs/msg/IMU`の変換には`ib2_msgs`が必要です。真値との位置合わせを使う場合は`iss_alignment`を`true`にし、別パッケージ`slam_iss_alignment`を用意します。詳しくは[Int-Ball2のステレオ＋IMU設定](docs/stereo_inertial_ib2.md)を参照してください。
+| ステレオ入力 | トピック |
+| --- | --- |
+| 左 | `/camera_right/image_raw` |
+| 右 | `/camera_left/image_raw` |
+
+ステレオ＋IMUのlaunch設定は次のとおりです。IMU変換には`ib2_msgs`が必要です。
+
+| 設定 | 値 |
+| --- | --- |
+| `mode` | `stereo-inertial` |
+| `imu_topic` | `/imu/imu` |
+| `imu_msg_type` | `ib2` |
+| `use_sim_time` | `true` |
+
+真値との位置合わせには`iss_alignment=true`と`slam_iss_alignment`が必要です。詳しくは[Int-Ball2の設定](docs/stereo_inertial_ib2.md)を参照してください。
 
 ## トラブルシューティング
 
