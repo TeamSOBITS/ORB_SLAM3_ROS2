@@ -71,7 +71,7 @@ cd ~/colcon_ws/src
 Clone the wrapper.
 
 ```bash
-git clone https://github.com/TeamSOBITS/ORB_SLAM_ROS2.git ORB_SLAM3_ROS2
+git clone https://github.com/TeamSOBITS/ORB_SLAM3_ROS2.git ORB_SLAM3_ROS2
 ```
 
 Enter the cloned directory.

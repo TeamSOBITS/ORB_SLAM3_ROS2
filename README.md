@@ -73,7 +73,7 @@ cd ~/colcon_ws/src
 ラッパーを取得します。
 
 ```bash
-git clone https://github.com/TeamSOBITS/ORB_SLAM_ROS2.git ORB_SLAM3_ROS2
+git clone https://github.com/TeamSOBITS/ORB_SLAM3_ROS2.git ORB_SLAM3_ROS2
 ```
 
 取得したディレクトリへ移動します。
