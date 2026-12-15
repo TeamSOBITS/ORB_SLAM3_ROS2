@@ -4,6 +4,8 @@
 
 An ORB-SLAM3 wrapper for ROS 2 Humble. Set the method and input topics in the launch file. It publishes map points, tracked images, odometry, and paths.
 
+![Map points and trajectory in RViz2](<Screenshot from 2026-09-28 09-53-17.png>)
+
 ## Contents
 
 - [Package layout](#package-layout)
